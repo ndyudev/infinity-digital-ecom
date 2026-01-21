@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="vi">
+<body>
+<!--
+  Admin Topbar component
+  Usage:
+    <header th:replace="components/admin/topbar :: topbar(pageTitle=${pageTitle})"></header>
+-->
+<th:block th:fragment="topbar(pageTitle)">
+    <header class="admin-topbar px-4 py-3 d-flex align-items-center justify-content-between">
+        <div>
+            <div class="fw-bold" th:text="${pageTitle != null ? pageTitle : 'Bảng điều khiển'}">Bảng điều khiển</div>
+            <div class="text-muted" style="font-size: .9rem;">Quản lý hệ thống Infinity Digital</div>
+        </div>
+
+        <div class="d-flex align-items-center gap-2">
+            <button class="btn btn-outline-secondary" type="button">
+                <i class="bi bi-arrow-clockwise me-2"></i>Làm mới
+            </button>
+        </div>
+    </header>
+</th:block>
+</body>
+</html>

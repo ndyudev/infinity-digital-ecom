@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layouts/admin/layoutAdmin}" lang="vi">
+
+<head>
+    <title>Tổng quan</title>
+</head>
+
+<body>
+<div layout:fragment="content">
+
+    <!-- Stats -->
+    <div class="row g-3 mb-4">
+        <div class="col-md-6 col-xl-3">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div>
+                            <div class="text-muted small">Doanh thu</div>
+                            <div class="h4 fw-bold mb-0">124.560.800₫</div>
+                        </div>
+                        <div class="text-primary"><i class="bi bi-cash-coin fs-4"></i></div>
+                    </div>
+                    <div class="mt-2 small text-success"><i class="bi bi-graph-up"></i> +14.2% so với tháng trước</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-xl-3">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div>
+                            <div class="text-muted small">Đơn hàng</div>
+                            <div class="h4 fw-bold mb-0">1.240</div>
+                        </div>
+                        <div class="text-primary"><i class="bi bi-receipt fs-4"></i></div>
+                    </div>
+                    <div class="mt-2 small text-muted">Hôm nay: 45 đơn</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-xl-3">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div>
+                            <div class="text-muted small">Người dùng</div>
+                            <div class="h4 fw-bold mb-0">8.421</div>
+                        </div>
+                        <div class="text-primary"><i class="bi bi-people fs-4"></i></div>
+                    </div>
+                    <div class="mt-2 small text-muted">Mới hôm nay: 12</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-xl-3">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div>
+                            <div class="text-muted small">Tình trạng hệ thống</div>
+                            <div class="h4 fw-bold mb-0">Ổn định</div>
+                        </div>
+                        <div class="text-success"><i class="bi bi-shield-check fs-4"></i></div>
+                    </div>
+                    <div class="progress mt-3" style="height: 8px;">
+                        <div class="progress-bar" style="width: 98%"></div>
+                    </div>
+                    <div class="mt-2 small text-muted">Uptime 98%</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent orders (demo) -->
+    <div class="card border-0 shadow-sm">
+        <div class="card-body">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h2 class="h6 fw-bold mb-0">Đơn hàng gần đây</h2>
+                <a href="#" class="text-decoration-none small">Xem tất cả</a>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table align-middle mb-0">
+                    <thead class="table-light">
+                    <tr>
+                        <th>Mã đơn</th>
+                        <th>Khách hàng</th>
+                        <th>Giá trị</th>
+                        <th>Trạng thái</th>
+                        <th class="text-end">Thao tác</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="i : ${#numbers.sequence(1, 5)}">
+                        <td class="fw-semibold">#INF-00[[${i}]]</td>
+                        <td>Khách [[${i}]]</td>
+                        <td class="fw-semibold">2.450.000₫</td>
+                        <td><span class="badge bg-success">Đã thanh toán</span></td>
+                        <td class="text-end">
+                            <button class="btn btn-sm btn-outline-primary" type="button"><i class="bi bi-eye"></i></button>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+</div>
+</body>
+
+</html>

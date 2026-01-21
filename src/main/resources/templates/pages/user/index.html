@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layouts/user/layoutUser}"
+      lang="vi">
+
+<head>
+    <title>Trang Chủ - Infinity Digital</title>
+</head>
+
+<body>
+    <div layout:fragment="content">
+        <!-- Hero Section -->
+        <section class="bg-light py-5">
+            <div class="container py-5">
+                <div class="row align-items-center">
+                    <div class="col-lg-6">
+                        <span class="badge bg-primary mb-3">MỚI RA MẮT</span>
+                        <h1 class="display-4 fw-bold mb-4">Trải Nghiệm Tương Lai Công Nghệ</h1>
+                        <p class="lead text-muted mb-4">
+                            Kỹ thuật chính xác kết hợp thiết kế tối giản. Khám phá bộ sưu tập các thiết bị điện tử cao cấp được tuyển chọn cho người dùng chuyên nghiệp hiện đại.
+                        </p>
+                        <div class="d-flex gap-3">
+                            <a th:href="@{/products}" class="btn btn-primary btn-lg">Mua Ngay</a>
+                            <a href="#" class="btn btn-outline-secondary btn-lg">Tìm Hiểu Thêm</a>
+                        </div>
+                    </div>
+                    <div class="col-lg-6 text-center">
+                        <img th:src="@{/gift-tech-home.svg}" alt="Sản phẩm" class="img-fluid" style="max-height: 400px;">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Categories -->
+        <section class="container py-5">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2 class="fw-bold">Danh Mục Nổi Bật</h2>
+                <div class="d-flex gap-2">
+                    <button class="btn btn-sm btn-outline-secondary">
+                        <i class="bi bi-chevron-left"></i>
+                    </button>
+                    <button class="btn btn-sm btn-outline-secondary">
+                        <i class="bi bi-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-3">
+                    <div class="card h-100 border-0 bg-light text-center p-4">
+                        <div class="card-body">
+                            <i class="bi bi-headphones category-icon mb-3"></i>
+                            <h5 class="card-title">Âm Thanh</h5>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card h-100 border text-center p-4">
+                        <div class="card-body">
+                            <i class="bi bi-laptop category-icon mb-3"></i>
+                            <h5 class="card-title">Laptop & Máy Tính</h5>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card h-100 border-0 bg-light text-center p-4">
+                        <div class="card-body">
+                            <i class="bi bi-smartwatch category-icon mb-3"></i>
+                            <h5 class="card-title">Thiết Bị Đeo</h5>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card h-100 border-0 bg-light text-center p-4">
+                        <div class="card-body">
+                            <i class="bi bi-plug category-icon mb-3"></i>
+                            <h5 class="card-title">Phụ Kiện Thông Minh</h5>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Trending Products -->
+        <section class="container py-5">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <div>
+                    <h2 class="fw-bold mb-1">Xu Hướng Hiện Nay</h2>
+                    <p class="text-muted small">Các sản phẩm công nghệ được săn đón nhiều nhất tuần này</p>
+                </div>
+                <div class="d-flex gap-2">
+                    <button class="btn btn-sm btn-primary">Tất Cả</button>
+                    <button class="btn btn-sm btn-outline-secondary">Âm Thanh</button>
+                    <button class="btn btn-sm btn-outline-secondary">Đeo Tay</button>
+                    <button class="btn btn-sm btn-outline-secondary">Máy Tính</button>
+                </div>
+            </div>
+            <div class="row g-4">
+                <!-- Product Card 1 -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="card product-card h-100">
+                        <div class="position-relative">
+                            <span class="badge bg-primary badge-new">MỚI</span>
+                            <img th:src="@{/infinity-digital-icon-no-bg.svg}" class="card-img-top p-4" alt="Sản phẩm">
+                        </div>
+                        <div class="card-body">
+                            <h6 class="card-title fw-bold">Studio X-100</h6>
+                            <p class="card-text small text-muted">Chống Ồn Chủ Động</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="fw-bold text-primary">6.990.000₫</span>
+                                <button class="btn btn-sm btn-outline-primary">
+                                    <i class="bi bi-cart-plus"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product Card 2 -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="card product-card h-100">
+                        <div class="position-relative">
+                            <span class="badge bg-danger badge-new">GIẢM GIÁ</span>
+                            <img th:src="@{/infinity-digital-icon-no-bg.svg}" class="card-img-top p-4" alt="Sản phẩm">
+                        </div>
+                        <div class="card-body">
+                            <h6 class="card-title fw-bold">Watch Series X</h6>
+                            <p class="card-text small text-muted">Theo Dõi Nhịp Tim</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="fw-bold text-primary">9.290.000₫</span>
+                                <button class="btn btn-sm btn-outline-primary">
+                                    <i class="bi bi-cart-plus"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product Card 3 -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="card product-card h-100">
+                        <div class="position-relative">
+                            <img th:src="@{/infinity-digital-icon-no-bg.svg}" class="card-img-top p-4" alt="Sản phẩm">
+                        </div>
+                        <div class="card-body">
+                            <h6 class="card-title fw-bold">Pro Laptop 14"</h6>
+                            <p class="card-text small text-muted">Vi Xử Lý Thế Hệ Mới</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="fw-bold text-primary">30.290.000₫</span>
+                                <button class="btn btn-sm btn-outline-primary">
+                                    <i class="bi bi-cart-plus"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product Card 4 -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="card product-card h-100">
+                        <div class="position-relative">
+                            <img th:src="@{/infinity-digital-icon-no-bg.svg}" class="card-img-top p-4" alt="Sản phẩm">
+                        </div>
+                        <div class="card-body">
+                            <h6 class="card-title fw-bold">Air Buds Pro</h6>
+                            <p class="card-text small text-muted">Pin 24 Giờ</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="fw-bold text-primary">3.690.000₫</span>
+                                <button class="btn btn-sm btn-outline-primary">
+                                    <i class="bi bi-cart-plus"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Service Features -->
+        <section class="container py-5">
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="card h-100 border-0 bg-light text-center p-4">
+                        <div class="card-body">
+                            <i class="bi bi-truck fs-1 text-primary mb-3"></i>
+                            <h5 class="fw-bold">Miễn Phí Vận Chuyển</h5>
+                            <p class="text-muted small mb-0">Giao hàng nhanh chóng, an toàn tới hơn 195 quốc gia với theo dõi trực tuyến.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card h-100 border-0 bg-light text-center p-4">
+                        <div class="card-body">
+                            <i class="bi bi-shield-check fs-1 text-primary mb-3"></i>
+                            <h5 class="fw-bold">Bảo Hành 2 Năm</h5>
+                            <p class="text-muted small mb-0">Bảo vệ cao cấp cho tất cả thiết bị. Chúng tôi cam kết về chất lượng sản phẩm.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card h-100 border-0 bg-light text-center p-4">
+                        <div class="card-body">
+                            <i class="bi bi-headset fs-1 text-primary mb-3"></i>
+                            <h5 class="fw-bold">Hỗ Trợ 24/7</h5>
+                            <p class="text-muted small mb-0">Đội ngũ chuyên gia luôn sẵn sàng hỗ trợ bạn với mọi thắc mắc.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Newsletter Section -->
+        <section class="bg-light py-5 my-5">
+            <div class="container text-center py-5">
+                <h2 class="fw-bold mb-3">Luôn Dẫn Đầu Xu Hướng</h2>
+                <p class="text-muted mb-4">
+                    Tham gia cộng đồng của chúng tôi để được truy cập sớm vào các sản phẩm mới và mẹo về phong cách sống số.
+                </p>
+                <form class="row g-3 justify-content-center">
+                    <div class="col-auto">
+                        <input type="email" class="form-control form-control-lg" placeholder="Nhập email của bạn" style="min-width: 300px;">
+                    </div>
+                    <div class="col-auto">
+                        <button type="submit" class="btn btn-primary btn-lg">Đăng Ký</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+    </div>
+</body>
+
+</html>

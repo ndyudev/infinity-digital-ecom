@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layouts/user/layoutUser}"
+      lang="vi">
+
+<head>
+    <title>Chi tiết sản phẩm - Infinity Digital</title>
+    <th:block layout:fragment="extra-css">
+        <style>
+            .product-gallery {
+                background: #f8f9fa;
+                border: 1px solid #dee2e6;
+                border-radius: 12px;
+                padding: 24px;
+            }
+            .spec-item {
+                border-bottom: 1px dashed #dee2e6;
+                padding: 10px 0;
+            }
+            .spec-item:last-child {
+                border-bottom: 0;
+            }
+        </style>
+    </th:block>
+</head>
+
+<body>
+<div layout:fragment="content">
+    <!-- Breadcrumb -->
+    <section class="bg-white py-3 border-bottom">
+        <div class="container">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb mb-0">
+                    <li class="breadcrumb-item"><a th:href="@{/}" class="text-decoration-none">Trang chủ</a></li>
+                    <li class="breadcrumb-item"><a th:href="@{/products}" class="text-decoration-none">Sản phẩm</a></li>
+                    <li class="breadcrumb-item active" aria-current="page" th:text="${productName}">Chi tiết</li>
+                </ol>
+            </nav>
+        </div>
+    </section>
+
+    <div class="container py-5">
+        <div class="row g-5">
+            <!-- Gallery -->
+            <div class="col-lg-6">
+                <div class="product-gallery">
+                    <img th:src="@{/infinity-digital-icon-no-bg.svg}" alt="Sản phẩm" class="img-fluid w-100" style="max-height: 420px; object-fit: contain;">
+                </div>
+                <div class="d-flex gap-3 mt-3">
+                    <div class="border rounded p-2 bg-light" style="width: 72px; height: 72px;">
+                        <img th:src="@{/infinity-digital-icon-no-bg.svg}" class="img-fluid" alt="Thumb" style="height: 100%; object-fit: contain;">
+                    </div>
+                    <div class="border rounded p-2 bg-light" style="width: 72px; height: 72px;">
+                        <img th:src="@{/infinity-digital-icon-no-bg.svg}" class="img-fluid" alt="Thumb" style="height: 100%; object-fit: contain;">
+                    </div>
+                    <div class="border rounded p-2 bg-light" style="width: 72px; height: 72px;">
+                        <img th:src="@{/infinity-digital-icon-no-bg.svg}" class="img-fluid" alt="Thumb" style="height: 100%; object-fit: contain;">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Info -->
+            <div class="col-lg-6">
+                <h1 class="h3 fw-bold" th:text="${productName}">TÊN SẢN PHẨM</h1>
+                <p class="text-muted mb-3">Mã (slug): <span class="fw-semibold" th:text="${productSlug}">demo</span></p>
+
+                <div class="d-flex align-items-center gap-3 mb-4">
+                    <span class="fw-bold text-primary fs-3">6.990.000₫</span>
+                    <span class="text-muted text-decoration-line-through">7.490.000₫</span>
+                    <span class="badge bg-success">Còn hàng</span>
+                </div>
+
+                <p class="mb-4">
+                    Thiết bị công nghệ cao cấp với thiết kế tối giản, tối ưu hiệu năng cho nhu cầu học tập, làm việc và giải trí.
+                </p>
+
+                <div class="row g-3 align-items-end mb-4">
+                    <div class="col-4">
+                        <label class="form-label small text-muted" for="qty">Số lượng</label>
+                        <input id="qty" type="number" class="form-control" value="1" min="1">
+                    </div>
+                    <div class="col-8 d-grid">
+                        <a th:href="@{/cart}" class="btn btn-primary btn-lg">
+                            <i class="bi bi-cart-plus me-2"></i>Thêm vào giỏ
+                        </a>
+                    </div>
+                </div>
+
+                <div class="card border-0 bg-light">
+                    <div class="card-body">
+                        <h6 class="fw-bold mb-3">Thông số nổi bật</h6>
+                        <div class="spec-item d-flex justify-content-between">
+                            <span class="text-muted">Bảo hành</span>
+                            <span class="fw-semibold">24 tháng</span>
+                        </div>
+                        <div class="spec-item d-flex justify-content-between">
+                            <span class="text-muted">Giao hàng</span>
+                            <span class="fw-semibold">2–4 ngày</span>
+                        </div>
+                        <div class="spec-item d-flex justify-content-between">
+                            <span class="text-muted">Đổi trả</span>
+                            <span class="fw-semibold">30 ngày</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-4">
+                    <a th:href="@{/products}" class="text-decoration-none">
+                        <i class="bi bi-arrow-left me-2"></i>Quay lại danh sách sản phẩm
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tabs/Sections -->
+        <div class="mt-5">
+            <ul class="nav nav-tabs" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#desc" type="button" role="tab">Mô tả</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" data-bs-toggle="tab" data-bs-target="#spec" type="button" role="tab">Thông số</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" data-bs-toggle="tab" data-bs-target="#policy" type="button" role="tab">Chính sách</button>
+                </li>
+            </ul>
+            <div class="tab-content border border-top-0 rounded-bottom p-4">
+                <div class="tab-pane fade show active" id="desc" role="tabpanel">
+                    <p class="mb-0">Nội dung mô tả sản phẩm (demo). Khi làm DB, bạn render theo Product DTO.</p>
+                </div>
+                <div class="tab-pane fade" id="spec" role="tabpanel">
+                    <ul class="mb-0">
+                        <li>Màn hình: 14 inch</li>
+                        <li>CPU: Thế hệ mới</li>
+                        <li>RAM: 16GB</li>
+                        <li>Lưu trữ: 512GB SSD</li>
+                    </ul>
+                </div>
+                <div class="tab-pane fade" id="policy" role="tabpanel">
+                    <p class="mb-0">Chính sách bảo hành/đổi trả (demo).</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<footer th:fragment="footer" class="bg-light mt-5 pt-5 pb-4">
+    <div class="container">
+        <div class="row">
+            <!-- Company Info -->
+            <div class="col-lg-4 mb-4">
+                <img th:src="@{/infinity-digital-logo-full-no-bg.svg}" alt="Infinity Digital" height="100" class="mb-3">
+                <p class="text-muted small">
+                    Nâng tầm trải nghiệm mua sắm công nghệ với sản phẩm chính hãng, chọn lọc và dịch vụ tận tâm.
+                </p>
+                <div class="d-flex gap-2 mt-3">
+                    <a href="#" class="social-icon text-decoration-none" aria-label="Facebook">
+                        <i class="bi bi-facebook"></i>
+                    </a>
+                    <a href="#" class="social-icon text-decoration-none" aria-label="Instagram">
+                        <i class="bi bi-instagram"></i>
+                    </a>
+                    <a href="#" class="social-icon text-decoration-none" aria-label="Twitter">
+                        <i class="bi bi-twitter"></i>
+                    </a>
+                    <a href="#" class="social-icon text-decoration-none" aria-label="YouTube">
+                        <i class="bi bi-youtube"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Shop Links -->
+            <div class="col-lg-2 col-md-4 mb-4">
+                <h6 class="fw-bold text-uppercase mb-3">Mua sắm</h6>
+                <ul class="list-unstyled">
+                    <li class="mb-2"><a href="#" class="footer-link">Âm thanh</a></li>
+                    <li class="mb-2"><a href="#" class="footer-link">Laptop</a></li>
+                    <li class="mb-2"><a href="#" class="footer-link">Thiết bị đeo</a></li>
+                    <li class="mb-2"><a href="#" class="footer-link">Phụ kiện</a></li>
+                </ul>
+            </div>
+
+            <!-- Company Links -->
+            <div class="col-lg-2 col-md-4 mb-4">
+                <h6 class="fw-bold text-uppercase mb-3">Về chúng tôi</h6>
+                <ul class="list-unstyled">
+                    <li class="mb-2"><a href="#" class="footer-link">Giới thiệu</a></li>
+                    <li class="mb-2"><a href="#" class="footer-link">Tin tức</a></li>
+                    <li class="mb-2"><a href="#" class="footer-link">Tuyển dụng</a></li>
+                    <li class="mb-2"><a href="#" class="footer-link">Liên hệ</a></li>
+                </ul>
+            </div>
+
+            <!-- Support Links -->
+            <div class="col-lg-2 col-md-4 mb-4">
+                <h6 class="fw-bold text-uppercase mb-3">Hỗ trợ</h6>
+                <ul class="list-unstyled">
+                    <li class="mb-2"><a href="#" class="footer-link">Trung tâm trợ giúp</a></li>
+                    <li class="mb-2"><a href="#" class="footer-link">Đổi trả & Hoàn tiền</a></li>
+                    <li class="mb-2"><a href="#" class="footer-link">Thông tin vận chuyển</a></li>
+                    <li class="mb-2"><a href="#" class="footer-link">Theo dõi đơn hàng</a></li>
+                </ul>
+            </div>
+
+            <!-- Newsletter -->
+            <div class="col-lg-2 mb-4">
+                <h6 class="fw-bold text-uppercase mb-3">Nhận tin</h6>
+                <p class="text-muted small mb-3">Đăng ký để nhận ưu đãi và sản phẩm mới</p>
+                <form>
+                    <div class="input-group input-group-sm">
+                        <input type="email" class="form-control" placeholder="Email của bạn" aria-label="Email">
+                        <button class="btn btn-primary" type="submit" aria-label="Đăng ký">
+                            <i class="bi bi-arrow-right"></i>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Bottom Bar -->
+        <hr class="my-4">
+        <div class="row align-items-center">
+            <div class="col-md-6">
+                <p class="text-muted small mb-0">
+                    © 2024 INFINITY DIGITAL. Đã đăng ký bản quyền.
+                </p>
+            </div>
+            <div class="col-md-6 text-md-end">
+                <a href="#" class="footer-link small me-3">Chính sách bảo mật</a>
+                <a href="#" class="footer-link small">Điều khoản dịch vụ</a>
+            </div>
+        </div>
+
+        <!-- Service Features -->
+        <div class="row mt-4 pt-4 border-top">
+            <div class="col-md-4 text-center mb-3">
+                <i class="bi bi-truck fs-3 text-primary mb-2"></i>
+                <h6 class="fw-bold">Giao hàng nhanh</h6>
+                <p class="text-muted small mb-0">Giao hàng an toàn, theo dõi đơn hàng theo thời gian thực.</p>
+            </div>
+            <div class="col-md-4 text-center mb-3">
+                <i class="bi bi-shield-check fs-3 text-primary mb-2"></i>
+                <h6 class="fw-bold">Bảo hành 2 năm</h6>
+                <p class="text-muted small mb-0">Chế độ bảo hành rõ ràng, hỗ trợ đổi trả theo chính sách.</p>
+            </div>
+            <div class="col-md-4 text-center mb-3">
+                <i class="bi bi-headset fs-3 text-primary mb-2"></i>
+                <h6 class="fw-bold">Hỗ trợ 24/7</h6>
+                <p class="text-muted small mb-0">Đội ngũ tư vấn sẵn sàng hỗ trợ bất cứ khi nào bạn cần.</p>
+            </div>
+        </div>
+    </div>
+</footer>
