@@ -13,14 +13,17 @@
                 border-radius: 8px;
                 padding: 1.5rem;
             }
+
             .filter-section {
                 margin-bottom: 1.5rem;
                 padding-bottom: 1.5rem;
                 border-bottom: 1px solid #dee2e6;
             }
+
             .filter-section:last-child {
                 border-bottom: none;
             }
+
             .filter-tag {
                 display: inline-block;
                 background-color: #e7f3ff;
@@ -31,11 +34,13 @@
                 margin-right: 0.5rem;
                 margin-bottom: 0.5rem;
             }
+
             .filter-tag .remove {
                 margin-left: 0.5rem;
                 cursor: pointer;
                 font-weight: bold;
             }
+
             .product-badge {
                 position: absolute;
                 top: 12px;
@@ -44,12 +49,14 @@
                 font-size: 0.75rem;
                 padding: 0.25rem 0.5rem;
             }
+
             .product-badge.limited {
                 background-color: #0d6efd;
                 top: 12px;
                 right: 12px;
                 left: auto;
             }
+
             .price-original {
                 text-decoration: line-through;
                 color: #6c757d;
@@ -60,272 +67,160 @@
 </head>
 
 <body>
-    <div layout:fragment="content">
-        <!-- Breadcrumb -->
-        <section class="bg-white py-3 border-bottom">
-            <div class="container">
-                <nav aria-label="breadcrumb">
-                    <ol class="breadcrumb mb-0">
-                        <li class="breadcrumb-item"><a th:href="@{/}" class="text-decoration-none">Trang chủ</a></li>
-                        <li class="breadcrumb-item active" aria-current="page">Sản phẩm</li>
-                    </ol>
-                </nav>
-            </div>
-        </section>
+<div layout:fragment="content">
+    <!-- Breadcrumb -->
+    <section class="bg-white py-3 border-bottom">
+        <div class="container">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb mb-0">
+                    <li class="breadcrumb-item"><a th:href="@{/}" class="text-decoration-none">Trang chủ</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Sản phẩm</li>
+                </ol>
+            </nav>
+        </div>
+    </section>
 
-        <!-- Page Header -->
-        <section class="py-4">
-            <div class="container">
-                <h1 class="h3 fw-bold mb-2">Sản phẩm</h1>
-                <p class="text-muted mb-3">Khám phá danh sách thiết bị công nghệ được tuyển chọn cho nhu cầu học tập, làm việc và giải trí.</p>
+    <!-- Page Header -->
+    <section class="py-4">
+        <div class="container">
+            <h1 class="h3 fw-bold mb-2">Sản phẩm</h1>
+            <p class="text-muted mb-3">Khám phá danh sách thiết bị công nghệ được tuyển chọn cho nhu cầu học tập, làm
+                việc và giải trí.</p>
 
-                <!-- Active Filters (demo) -->
-                <div class="mb-3">
+            <!-- Active Filters (demo) -->
+            <div class="mb-3">
                     <span class="filter-tag">
                         Apple <span class="remove">×</span>
                     </span>
-                    <span class="filter-tag">
+                <span class="filter-tag">
                         Còn hàng <span class="remove">×</span>
                     </span>
+            </div>
+        </div>
+    </section>
+
+    <div class="container pb-5">
+        <div class="row">
+            <!-- Sidebar Filters -->
+            <div class="col-lg-3">
+                <div class="filter-sidebar">
+                    <!-- Category Filter -->
+                    <div class="filter-section">
+                        <h6 class="fw-bold mb-3">DANH MỤC</h6>
+                        <div class="form-check mb-2">
+                            <input class="form-check-input" type="radio" name="category" id="highEnd" checked>
+                            <label class="form-check-label" for="highEnd">Laptop cao cấp</label>
+                        </div>
+                        <div class="form-check mb-2">
+                            <input class="form-check-input" type="radio" name="category" id="convertible">
+                            <label class="form-check-label" for="convertible">Tablet 2-trong-1</label>
+                        </div>
+                        <div class="form-check mb-2">
+                            <input class="form-check-input" type="radio" name="category" id="creative">
+                            <label class="form-check-label" for="creative">Workstation</label>
+                        </div>
+                    </div>
+
+                    <!-- Price Range Filter -->
+                    <div class="filter-section">
+                        <h6 class="fw-bold mb-3">KHOẢNG GIÁ</h6>
+                        <input type="range" class="form-range mb-2" min="0" max="3500" step="100" value="3500">
+                        <div class="d-flex justify-content-between small text-muted">
+                            <span>800$</span>
+                            <span>3500$+</span>
+                        </div>
+                    </div>
+
+                    <!-- Brand Filter -->
+                    <div class="filter-section">
+                        <h6 class="fw-bold mb-3">HÃNG</h6>
+                        <div class="form-check mb-2">
+                            <input class="form-check-input" type="checkbox" id="apple" checked>
+                            <label class="form-check-label" for="apple">Apple</label>
+                        </div>
+                        <div class="form-check mb-2">
+                            <input class="form-check-input" type="checkbox" id="dell">
+                            <label class="form-check-label" for="dell">Dell</label>
+                        </div>
+                        <div class="form-check mb-2">
+                            <input class="form-check-input" type="checkbox" id="sony">
+                            <label class="form-check-label" for="sony">Sony</label>
+                        </div>
+                    </div>
+
+                    <!-- Rating Filter -->
+                    <div class="filter-section">
+                        <h6 class="fw-bold mb-3">ĐÁNH GIÁ</h6>
+                        <div class="d-flex align-items-center mb-2">
+                            <div class="text-warning me-2">
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                            </div>
+                            <span class="small text-muted">5/5</span>
+                        </div>
+                    </div>
+
+                    <!-- Clear Filters -->
+                    <button class="btn btn-outline-secondary w-100" type="button">
+                        XÓA BỘ LỌC
+                    </button>
                 </div>
             </div>
-        </section>
 
-        <div class="container pb-5">
-            <div class="row">
-                <!-- Sidebar Filters -->
-                <div class="col-lg-3">
-                    <div class="filter-sidebar">
-                        <!-- Category Filter -->
-                        <div class="filter-section">
-                            <h6 class="fw-bold mb-3">DANH MỤC</h6>
-                            <div class="form-check mb-2">
-                                <input class="form-check-input" type="radio" name="category" id="highEnd" checked>
-                                <label class="form-check-label" for="highEnd">Laptop cao cấp</label>
-                            </div>
-                            <div class="form-check mb-2">
-                                <input class="form-check-input" type="radio" name="category" id="convertible">
-                                <label class="form-check-label" for="convertible">Tablet 2-trong-1</label>
-                            </div>
-                            <div class="form-check mb-2">
-                                <input class="form-check-input" type="radio" name="category" id="creative">
-                                <label class="form-check-label" for="creative">Workstation</label>
-                            </div>
+            <!-- Products Grid -->
+            <div class="col-lg-9">
+                <!-- Toolbar -->
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <div>
+                        <span class="text-muted">Hiển thị 6 / 42 sản phẩm</span>
+                    </div>
+                    <div class="d-flex gap-2 align-items-center">
+                        <span class="small text-muted me-2">Sắp xếp:</span>
+                        <div class="dropdown">
+                            <button class="btn btn-outline-secondary btn-sm dropdown-toggle" type="button"
+                                    data-bs-toggle="dropdown">
+                                Nổi bật
+                            </button>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="#">Nổi bật</a></li>
+                                <li><a class="dropdown-item" href="#">Giá: thấp đến cao</a></li>
+                                <li><a class="dropdown-item" href="#">Giá: cao đến thấp</a></li>
+                                <li><a class="dropdown-item" href="#">Mới nhất</a></li>
+                            </ul>
                         </div>
-
-                        <!-- Price Range Filter -->
-                        <div class="filter-section">
-                            <h6 class="fw-bold mb-3">KHOẢNG GIÁ</h6>
-                            <input type="range" class="form-range mb-2" min="0" max="3500" step="100" value="3500">
-                            <div class="d-flex justify-content-between small text-muted">
-                                <span>800$</span>
-                                <span>3500$+</span>
-                            </div>
-                        </div>
-
-                        <!-- Brand Filter -->
-                        <div class="filter-section">
-                            <h6 class="fw-bold mb-3">HÃNG</h6>
-                            <div class="form-check mb-2">
-                                <input class="form-check-input" type="checkbox" id="apple" checked>
-                                <label class="form-check-label" for="apple">Apple</label>
-                            </div>
-                            <div class="form-check mb-2">
-                                <input class="form-check-input" type="checkbox" id="dell">
-                                <label class="form-check-label" for="dell">Dell</label>
-                            </div>
-                            <div class="form-check mb-2">
-                                <input class="form-check-input" type="checkbox" id="sony">
-                                <label class="form-check-label" for="sony">Sony</label>
-                            </div>
-                        </div>
-
-                        <!-- Rating Filter -->
-                        <div class="filter-section">
-                            <h6 class="fw-bold mb-3">ĐÁNH GIÁ</h6>
-                            <div class="d-flex align-items-center mb-2">
-                                <div class="text-warning me-2">
-                                    <i class="bi bi-star-fill"></i>
-                                    <i class="bi bi-star-fill"></i>
-                                    <i class="bi bi-star-fill"></i>
-                                    <i class="bi bi-star-fill"></i>
-                                    <i class="bi bi-star-fill"></i>
-                                </div>
-                                <span class="small text-muted">5/5</span>
-                            </div>
-                        </div>
-
-                        <!-- Clear Filters -->
-                        <button class="btn btn-outline-secondary w-100" type="button">
-                            XÓA BỘ LỌC
-                        </button>
                     </div>
                 </div>
 
-                <!-- Products Grid -->
-                <div class="col-lg-9">
-                    <!-- Toolbar -->
-                    <div class="d-flex justify-content-between align-items-center mb-4">
-                        <div>
-                            <span class="text-muted">Hiển thị 6 / 42 sản phẩm</span>
-                        </div>
-                        <div class="d-flex gap-2 align-items-center">
-                            <span class="small text-muted me-2">Sắp xếp:</span>
-                            <div class="dropdown">
-                                <button class="btn btn-outline-secondary btn-sm dropdown-toggle" type="button" data-bs-toggle="dropdown">
-                                    Nổi bật
+                <!-- Products -->
+                <div class="row g-4">
+                    <!-- Product 1 -->
+                    <div class="col-lg-4 col-md-6" th:each="item : ${productsList}">
+
+                        <div class="card product-card h-100 border">
+                            <a th:href="@{/images/detail/{id}(id=${item.getId()})}" class="text-decoration-none text-dark">
+                                <div class="position-relative">
+                                    <span class="badge bg-dark product-badge">MỚI</span>
+                                    <img th:src="@{/infinity-digital-icon-no-bg.svg}" class="card-img-top p-4"
+                                         alt="Sản phẩm" style="height: 250px; object-fit: contain;">
+                                </div>
+                            </a>
+                            <div class="card-body">
+                                <span class="badge bg-light text-primary mb-2"
+                                      style="font-size: 0.7rem;">INFINITY ELITE</span>
+                                <h6 class="card-title fw-bold mb-2">
+                                    <a th:href="@{/images/infinity-air-14-pro-m3}"
+                                       class="text-decoration-none text-dark">Infinity Air 14 Pro - M3</a>
+                                </h6>
+                                <div class="d-flex align-items-center mb-3">
+                                    <h5 class="mb-0 fw-bold text-primary me-2">$1,299.00</h5>
+                                    <small class="price-original">$1,499.00</small>
+                                </div>
+                                <button class="btn btn-primary w-100" type="button">
+                                    <i class="bi bi-cart-plus me-2"></i>Thêm vào giỏ
                                 </button>
-                                <ul class="dropdown-menu">
-                                    <li><a class="dropdown-item" href="#">Nổi bật</a></li>
-                                    <li><a class="dropdown-item" href="#">Giá: thấp đến cao</a></li>
-                                    <li><a class="dropdown-item" href="#">Giá: cao đến thấp</a></li>
-                                    <li><a class="dropdown-item" href="#">Mới nhất</a></li>
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Products -->
-                    <div class="row g-4">
-                        <!-- Product 1 -->
-                        <div class="col-lg-4 col-md-6">
-                            <div class="card product-card h-100 border">
-                                <a th:href="@{/products/infinity-air-14-pro-m3}" class="text-decoration-none text-dark">
-                                    <div class="position-relative">
-                                        <span class="badge bg-dark product-badge">MỚI</span>
-                                        <img th:src="@{/infinity-digital-icon-no-bg.svg}" class="card-img-top p-4" alt="Sản phẩm" style="height: 250px; object-fit: contain;">
-                                    </div>
-                                </a>
-                                <div class="card-body">
-                                    <span class="badge bg-light text-primary mb-2" style="font-size: 0.7rem;">INFINITY ELITE</span>
-                                    <h6 class="card-title fw-bold mb-2">
-                                        <a th:href="@{/products/infinity-air-14-pro-m3}" class="text-decoration-none text-dark">Infinity Air 14 Pro - M3</a>
-                                    </h6>
-                                    <div class="d-flex align-items-center mb-3">
-                                        <h5 class="mb-0 fw-bold text-primary me-2">$1,299.00</h5>
-                                        <small class="price-original">$1,499.00</small>
-                                    </div>
-                                    <button class="btn btn-primary w-100" type="button">
-                                        <i class="bi bi-cart-plus me-2"></i>Thêm vào giỏ
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Product 2 -->
-                        <div class="col-lg-4 col-md-6">
-                            <div class="card product-card h-100 border">
-                                <a th:href="@{/products/surface-pro-x-ultra-thin}" class="text-decoration-none text-dark">
-                                    <div class="position-relative">
-                                        <img th:src="@{/infinity-digital-icon-no-bg.svg}" class="card-img-top p-4" alt="Sản phẩm" style="height: 250px; object-fit: contain;">
-                                    </div>
-                                </a>
-                                <div class="card-body">
-                                    <span class="badge bg-light text-success mb-2" style="font-size: 0.7rem;">CREATIVE SERIES</span>
-                                    <h6 class="card-title fw-bold mb-2">
-                                        <a th:href="@{/products/surface-pro-x-ultra-thin}" class="text-decoration-none text-dark">Surface Pro X - Ultra Thin</a>
-                                    </h6>
-                                    <div class="mb-3">
-                                        <h5 class="mb-0 fw-bold text-primary">$999.00</h5>
-                                    </div>
-                                    <button class="btn btn-primary w-100" type="button">
-                                        <i class="bi bi-cart-plus me-2"></i>Thêm vào giỏ
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Product 3 -->
-                        <div class="col-lg-4 col-md-6">
-                            <div class="card product-card h-100 border">
-                                <a th:href="@{/products/precision-7000-series}" class="text-decoration-none text-dark">
-                                    <div class="position-relative">
-                                        <span class="badge bg-primary product-badge limited">SẮP HẾT</span>
-                                        <img th:src="@{/infinity-digital-icon-no-bg.svg}" class="card-img-top p-4" alt="Sản phẩm" style="height: 250px; object-fit: contain;">
-                                    </div>
-                                </a>
-                                <div class="card-body">
-                                    <span class="badge bg-light text-info mb-2" style="font-size: 0.7rem;">WORKSTATION</span>
-                                    <h6 class="card-title fw-bold mb-2">
-                                        <a th:href="@{/products/precision-7000-series}" class="text-decoration-none text-dark">Precision 7000 Series</a>
-                                    </h6>
-                                    <div class="mb-3">
-                                        <h5 class="mb-0 fw-bold text-primary">$2,450.00</h5>
-                                    </div>
-                                    <button class="btn btn-primary w-100" type="button">
-                                        <i class="bi bi-cart-plus me-2"></i>Thêm vào giỏ
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Product 4 -->
-                        <div class="col-lg-4 col-md-6">
-                            <div class="card product-card h-100 border">
-                                <a th:href="@{/products/inspiron-16-plus}" class="text-decoration-none text-dark">
-                                    <div class="position-relative">
-                                        <img th:src="@{/infinity-digital-icon-no-bg.svg}" class="card-img-top p-4" alt="Sản phẩm" style="height: 250px; object-fit: contain;">
-                                    </div>
-                                </a>
-                                <div class="card-body">
-                                    <span class="badge bg-light text-warning mb-2" style="font-size: 0.7rem;">BUDGET PRO</span>
-                                    <h6 class="card-title fw-bold mb-2">
-                                        <a th:href="@{/products/inspiron-16-plus}" class="text-decoration-none text-dark">Inspiron 16 Plus</a>
-                                    </h6>
-                                    <div class="mb-3">
-                                        <h5 class="mb-0 fw-bold text-primary">$849.00</h5>
-                                    </div>
-                                    <button class="btn btn-primary w-100" type="button">
-                                        <i class="bi bi-cart-plus me-2"></i>Thêm vào giỏ
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Product 5 -->
-                        <div class="col-lg-4 col-md-6">
-                            <div class="card product-card h-100 border">
-                                <a th:href="@{/products/xps-17-infinity-edge}" class="text-decoration-none text-dark">
-                                    <div class="position-relative">
-                                        <img th:src="@{/infinity-digital-icon-no-bg.svg}" class="card-img-top p-4" alt="Sản phẩm" style="height: 250px; object-fit: contain;">
-                                    </div>
-                                </a>
-                                <div class="card-body">
-                                    <span class="badge bg-light text-danger mb-2" style="font-size: 0.7rem;">ULTRA PERFORMANCE</span>
-                                    <h6 class="card-title fw-bold mb-2">
-                                        <a th:href="@{/products/xps-17-infinity-edge}" class="text-decoration-none text-dark">XPS 17 Infinity Edge</a>
-                                    </h6>
-                                    <div class="mb-3">
-                                        <h5 class="mb-0 fw-bold text-primary">$3,199.00</h5>
-                                    </div>
-                                    <button class="btn btn-primary w-100" type="button">
-                                        <i class="bi bi-cart-plus me-2"></i>Thêm vào giỏ
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Product 6 -->
-                        <div class="col-lg-4 col-md-6">
-                            <div class="card product-card h-100 border">
-                                <a th:href="@{/products/infinity-air-13-base}" class="text-decoration-none text-dark">
-                                    <div class="position-relative">
-                                        <img th:src="@{/infinity-digital-icon-no-bg.svg}" class="card-img-top p-4" alt="Sản phẩm" style="height: 250px; object-fit: contain;">
-                                    </div>
-                                </a>
-                                <div class="card-body">
-                                    <span class="badge bg-light text-secondary mb-2" style="font-size: 0.7rem;">ESSENTIALS</span>
-                                    <h6 class="card-title fw-bold mb-2">
-                                        <a th:href="@{/products/infinity-air-13-base}" class="text-decoration-none text-dark">Infinity Air 13 - Base</a>
-                                    </h6>
-                                    <div class="d-flex align-items-center mb-3">
-                                        <h5 class="mb-0 fw-bold text-primary me-2">$899.00</h5>
-                                        <small class="price-original">$1,099.00</small>
-                                    </div>
-                                    <button class="btn btn-primary w-100" type="button">
-                                        <i class="bi bi-cart-plus me-2"></i>Thêm vào giỏ
-                                    </button>
-                                </div>
                             </div>
                         </div>
                     </div>
@@ -335,7 +230,8 @@
                         <nav class="d-inline-block mb-4">
                             <ul class="pagination justify-content-center">
                                 <li class="page-item active">
-                                    <span class="page-link" style="width: 40px; height: 3px; padding: 0; background: #0d6efd;"></span>
+                                    <span class="page-link"
+                                          style="width: 40px; height: 3px; padding: 0; background: #0d6efd;"></span>
                                 </li>
                             </ul>
                         </nav>

@@ -1,4 +1,4 @@
-package com.infinity.digital.controller;
+package com.infinity.digital.controller.admin;
 
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;

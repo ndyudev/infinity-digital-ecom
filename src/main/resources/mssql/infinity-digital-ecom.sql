@@ -367,4 +367,11 @@ INSERT INTO Products (Name, Image, Price, CreateDate, Available, CategoryId) VAL
 
 select * from products
 
+ALTER TABLE Products ADD Quantity INT DEFAULT 0;
+
+
 select * from Categories
+
+UPDATE Products
+SET Quantity = ABS(CHECKSUM(NEWID())) % 200 + 1
+WHERE Quantity IS NULL;
