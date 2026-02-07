@@ -37,4 +37,11 @@ public class AdminController {
         // Demo: chưa làm DB/page riêng, tạm dùng dashboard
         return "pages/admin/dashboard";
     }
+
+    @GetMapping("/categories")
+    public String categories(Model model) {
+        model.addAttribute("activePage", "categories");
+        model.addAttribute("pageTitle", "Quản lý danh mục");
+        return "pages/admin/categories";
+    }
 }
