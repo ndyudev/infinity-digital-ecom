@@ -11,22 +11,22 @@
 
 <body>
 <div layout:fragment="content">
-<!--    <div th:if="${message != null}" class="alert alert-primary text-center alert-dismissible fade show" role="alert">-->
-<!--        <i class="bi bi-info-circle-fill"></i> <span th:text="${message}"></span>-->
-<!--        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>-->
-<!--    </div>-->
+    <div th:if="${message != null}" class="alert alert-primary text-center alert-dismissible fade show" role="alert">
+        <i class="bi bi-info-circle-fill"></i> <span th:text="${message}"></span>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
 
-    <form action="/admin/categories" method="post">
+    <form action="/admin/categories" method="post" th:object="${form}">
         <div class="row mb-4">
             <div class="col-sm-8">
                 <div class="card border-0 shadow-sm h-100">
                     <div class="card-body">
                         <div class="mb-3">
-                            <label for="idCategory" class="form-label fw-bold">Mã danh mục:</label>
-                            <input type="text" class="form-control mb-3" id="idCategory" placeholder="Nhập mã...">
+                            <label class="form-label fw-bold">Mã danh mục:</label>
+                            <input type="text" class="form-control mb-3" th:field="*{id}" placeholder="Nhập mã...">
 
-                            <label for="nameCategory" class="form-label fw-bold">Tên danh mục:</label>
-                            <input type="text" class="form-control" id="nameCategory" placeholder="Nhập tên...">
+                            <label class="form-label fw-bold">Tên danh mục:</label>
+                            <input type="text" class="form-control" th:field="*{name}" placeholder="Nhập tên...">
                         </div>
                     </div>
                 </div>
@@ -76,17 +76,19 @@
                     </tr>
                     </thead>
                     <tbody>
-                    <tr th:each="i : ${#numbers.sequence(1, 5)}">
-                        <td class="fw-semibold">CAT-00[[${i}]]</td>
-                        <td>Đồ điện tử [[${i}]]</td>
+                    <tr th:each="item : ${categories}">
+                        <td class="fw-semibold" th:text="${item.id}"></td>
+                        <td th:text="${item.name}"></td>
 
                         <td class="text-end">
                             <div class="btn-group" role="group">
-                                <a th:href="@{|/admin/categories/edit/${i}|}" class="btn btn-sm btn-outline-warning">
+                                <a th:href="@{|/admin/categories/edit/${item.id}|}"
+                                   class="btn btn-sm btn-outline-warning">
                                     <i class="bi bi-pencil-square"></i>
                                 </a>
 
-                                <a th:href="@{|/admin/categories/delete/${i}|}" class="btn btn-sm btn-outline-danger">
+                                <a th:href="@{|/admin/categories/delete/${item.id}|}"
+                                   class="btn btn-sm btn-outline-danger">
                                     <i class="bi bi-trash"></i>
                                 </a>
                             </div>
