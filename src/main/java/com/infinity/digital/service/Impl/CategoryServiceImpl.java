@@ -11,4 +11,13 @@ public class CategoryServiceImpl extends AbstractBaseService<Category, String, C
     public CategoryServiceImpl(CategoryRepository repository) {
         super(repository);
     }
+
+    @Override
+    public Category save(Category category) {
+
+        if (category.getId() != null) {
+            category.setId(category.getId().toUpperCase().trim());
+        }
+        return super.save(category);
+    }
 }
