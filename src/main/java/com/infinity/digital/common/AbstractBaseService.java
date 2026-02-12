@@ -3,6 +3,9 @@ package com.infinity.digital.common;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.jpa.repository.JpaRepository;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+
 import java.util.List;
 
 // Khai báo 3 tham số Generic:
@@ -35,5 +38,10 @@ public abstract class AbstractBaseService<T, ID, R extends JpaRepository<T, ID>>
     @Override
     public List<T> findAll() {
         return repository.findAll();
+    }
+
+    @Override
+    public Page<T> findAll(Pageable pageable) {
+        return repository.findAll(pageable);
     }
 }

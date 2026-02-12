@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+    layout:decorate="~{layouts/user/layoutUser}" lang="vi">
+
+<head>
+    <title th:text="${pageTitle}">Lịch sử mua hàng</title>
+</head>
+
+<body>
+    <div layout:fragment="content">
+        <div class="container py-5">
+            <h2 class="mb-4">Lịch sử đơn hàng</h2>
+
+            <div th:if="${success}" class="alert alert-success" th:text="${success}"></div>
+
+            <div th:if="${orders.empty}" class="alert alert-info">
+                Bạn chưa có đơn hàng nào. <a th:href="@{/products}">Mua sắm ngay</a>
+            </div>
+
+            <div th:unless="${orders.empty}" class="table-responsive">
+                <table class="table table-bordered table-striped">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Mã đơn</th>
+                            <th>Ngày đặt</th>
+                            <th>Địa chỉ</th>
+                            <th>Sản phẩm</th>
+                            <th>Thành tiền</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="order : ${orders}">
+                            <td th:text="'#' + ${order.id}"></td>
+                            <td th:text="${order.createAt}"></td>
+                            <td th:text="${order.address}"></td>
+                            <td>
+                                <ul class="list-unstyled mb-0">
+                                    <li th:each="detail : ${order.orderDetails}">
+                                        <span th:text="${detail.product.name}"></span> x <span
+                                            th:text="${detail.quantity}"></span>
+                                    </li>
+                                </ul>
+                            </td>
+                            <td>
+                                <span
+                                    th:text="${#numbers.formatDecimal(#aggregates.sum(order.orderDetails.![price * quantity]), 0, 'COMMA', 0, 'POINT')} + '₫'"></span>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

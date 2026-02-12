@@ -1,199 +1,258 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
-      layout:decorate="~{layouts/admin/layoutAdmin}" lang="vi">
+    layout:decorate="~{layouts/admin/layoutAdmin}" lang="vi">
+
 <head>
     <title>Quản lý Sản phẩm</title>
 </head>
 
 <body>
-<div layout:fragment="content">
-    <form action="/admin/products" method="post" enctype="multipart/form-data"> <div class="row mb-4">
-        <div class="col-lg-8">
-            <div class="card border-0 shadow-sm h-100">
-                <div class="card-header bg-white fw-bold">
-                    <i class="bi bi-info-circle"></i> Thông tin sản phẩm
-                </div>
-                <div class="card-body">
-                    <div class="row g-3">
-                        <div class="col-md-12" style="display: none;"> <label for="productId" class="form-label">ID</label>
-                            <input type="text" class="form-control" id="productId" name="id" readonly>
-                        </div>
+    <div layout:fragment="content">
 
-                        <div class="col-md-6">
-                            <label for="name" class="form-label fw-bold">Tên sản phẩm <span class="text-danger">*</span></label>
-                            <input type="text" class="form-control" id="name" name="name" placeholder="Nhập tên sản phẩm...">
-                        </div>
+        <div th:if="${message != null}" class="alert alert-success alert-dismissible fade show" role="alert">
+            <i class="bi bi-check-circle-fill me-2"></i><span th:text="${message}"></span>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
 
-                        <div class="col-md-6">
-                            <label for="category" class="form-label fw-bold">Danh mục</label>
-                            <select class="form-select" id="category" name="category">
-                                <option selected>-- Chọn danh mục --</option>
-                                <option value="1">Điện tử</option> <option value="2">Thời trang</option>
-                            </select>
+        <form th:action="@{/admin/products}" th:object="${form}" method="post" enctype="multipart/form-data">
+            <div class="row mb-4">
+                <div class="col-lg-8">
+                    <div class="card border-0 shadow-sm h-100">
+                        <div class="card-header bg-white fw-bold">
+                            <i class="bi bi-info-circle"></i> Thông tin sản phẩm
                         </div>
+                        <div class="card-body">
+                            <div class="row g-3">
+                                <div class="col-md-12" style="display: none;"> <label for="productId"
+                                        class="form-label">ID</label>
+                                    <input type="text" th:field="*{id}" class="form-control" id="productId" name="id"
+                                        readonly>
+                                </div>
 
-                        <div class="col-md-4">
-                            <label for="price" class="form-label fw-bold">Giá bán (VNĐ)</label>
-                            <div class="input-group">
-                                <input type="number" class="form-control" id="price" name="price" placeholder="0">
-                                <span class="input-group-text">₫</span>
+                                <div class="col-md-6">
+                                    <label for="name" class="form-label fw-bold">Tên sản phẩm <span
+                                            class="text-danger">*</span></label>
+                                    <input type="text" th:field="*{name}" class="form-control" id="name" name="name"
+                                        placeholder="Nhập tên sản phẩm..." required>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label for="category" class="form-label fw-bold">Danh mục</label>
+                                    <select class="form-select" th:field="*{category.id}" id="category"
+                                        name="category.id" required>
+                                        <option value="">-- Chọn danh mục --</option>
+                                        <option th:each="cat : ${categories}" th:value="${cat.id}"
+                                            th:text="${cat.name}"></option>
+                                    </select>
+                                </div>
+
+                                <div class="col-md-4">
+                                    <label for="price" class="form-label fw-bold">Giá bán (VNĐ)</label>
+                                    <div class="input-group">
+                                        <input type="number" th:field="*{price}" class="form-control" id="price"
+                                            name="price" placeholder="0" min="0">
+                                        <span class="input-group-text">₫</span>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-4">
+                                    <label for="quantity" class="form-label fw-bold">Số lượng</label>
+                                    <input type="number" th:field="*{quantity}" class="form-control" id="quantity"
+                                        name="quantity" placeholder="0" min="0">
+                                </div>
+
+                                <div class="col-md-4">
+                                    <label for="createDate" class="form-label fw-bold">Ngày nhập</label>
+                                    <input type="date" th:field="*{createDate}" class="form-control" id="createDate"
+                                        name="createDate">
+                                </div>
+
+                                <div class="col-12">
+                                    <label for="image" class="form-label fw-bold">Hình ảnh</label>
+                                    <input type="file" class="form-control" id="image" name="imageFile" accept="image/*"
+                                        onchange="previewImage(this);">
+
+                                    <div th:if="${form.image != null}" class="mt-2 text-center"
+                                        style="max-width: 200px; max-height: 200px; border: 1px dashed #ccc; padding: 5px;">
+                                        <img th:src="${form.image}" id="imgPreview" alt="Ảnh sản phẩm" class="img-fluid"
+                                            style="object-fit: contain; max-height: 180px;" />
+                                    </div>
+                                    <div th:unless="${form.image != null}" class="mt-2 text-center"
+                                        style="max-width: 200px; max-height: 200px; border: 1px dashed #ccc; padding: 5px; display: none;"
+                                        id="previewContainer">
+                                        <img src="#" id="imgPreview" alt="Xem trước" class="img-fluid"
+                                            style="object-fit: contain; max-height: 180px;" />
+                                    </div>
+                                </div>
                             </div>
                         </div>
+                    </div>
+                </div>
 
-                        <div class="col-md-4">
-                            <label for="quantity" class="form-label fw-bold">Số lượng</label>
-                            <input type="number" class="form-control" id="quantity" name="quantity" placeholder="0">
-                        </div>
-
-                        <div class="col-md-4">
-                            <label for="createDate" class="form-label fw-bold">Ngày nhập</label>
-                            <input type="date" class="form-control" id="createDate" name="createDate">
+                <div class="col-lg-4">
+                    <div class="row g-4">
+                        <div class="col-12">
+                            <div class="card border-0 shadow-sm">
+                                <div class="card-header bg-white fw-bold">
+                                    <i class="bi bi-toggle-on"></i> Trạng thái
+                                </div>
+                                <div class="card-body">
+                                    <label class="form-label fw-bold d-block">Tình trạng kho:</label>
+                                    <div class="form-check form-check-inline">
+                                        <input class="form-check-input" type="radio" th:field="*{available}"
+                                            name="available" id="avail_true" value="true" checked>
+                                        <label class="form-check-label text-success" for="avail_true">Còn hàng</label>
+                                    </div>
+                                    <div class="form-check form-check-inline">
+                                        <input class="form-check-input" type="radio" th:field="*{available}"
+                                            name="available" id="avail_false" value="false">
+                                        <label class="form-check-label text-danger" for="avail_false">Hết hàng</label>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
 
                         <div class="col-12">
-                            <label for="image" class="form-label fw-bold">Hình ảnh</label>
-                            <input type="file" class="form-control" id="image" name="imageFile">
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
+                            <div class="card border-0 shadow-sm">
+                                <div class="card-body">
+                                    <div class="d-grid gap-2">
+                                        <button class="btn btn-primary" formaction="/admin/products/create"
+                                            th:disabled="${form.id != null}">
+                                            <i class="bi bi-plus-circle"></i> Thêm mới
+                                        </button>
 
-        <div class="col-lg-4">
-            <div class="row g-4">
-                <div class="col-12">
-                    <div class="card border-0 shadow-sm">
-                        <div class="card-header bg-white fw-bold">
-                            <i class="bi bi-toggle-on"></i> Trạng thái
-                        </div>
-                        <div class="card-body">
-                            <label class="form-label fw-bold d-block">Tình trạng kho:</label>
-                            <div class="form-check form-check-inline">
-                                <input class="form-check-input" type="radio" name="available" id="avail_true" value="true" checked>
-                                <label class="form-check-label text-success" for="avail_true">Còn hàng</label>
-                            </div>
-                            <div class="form-check form-check-inline">
-                                <input class="form-check-input" type="radio" name="available" id="avail_false" value="false">
-                                <label class="form-check-label text-danger" for="avail_false">Hết hàng</label>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+                                        <button class="btn btn-warning" formaction="/admin/products/update"
+                                            th:disabled="${form.id == null}">
+                                            <i class="bi bi-pencil-square"></i> Cập nhật
+                                        </button>
 
-                <div class="col-12">
-                    <div class="card border-0 shadow-sm">
-                        <div class="card-body">
-                            <div class="d-grid gap-2">
-                                <button class="btn btn-primary" formaction="/admin/products/create">
-                                    <i class="bi bi-plus-circle"></i> Thêm mới
-                                </button>
+                                        <button class="btn btn-danger" formaction="/admin/products/delete"
+                                            th:disabled="${form.id == null}">
+                                            <i class="bi bi-trash"></i> Xóa
+                                        </button>
 
-                                <button class="btn btn-warning" formaction="/admin/products/update">
-                                    <i class="bi bi-pencil-square"></i> Cập nhật
-                                </button>
-
-                                <button class="btn btn-danger" formaction="/admin/products/delete">
-                                    <i class="bi bi-trash"></i> Xóa
-                                </button>
-
-                                <a href="/admin/products" class="btn btn-secondary">
-                                    <i class="bi bi-arrow-counterclockwise"></i> Làm mới
-                                </a>
+                                        <a href="/admin/products" class="btn btn-secondary">
+                                            <i class="bi bi-arrow-counterclockwise"></i> Làm mới
+                                        </a>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
-        </div>
-    </div>
-    </form>
+        </form>
 
-    <div class="card border-0 shadow-sm">
-        <div class="card-body">
-            <div class="d-flex justify-content-between align-items-center mb-3">
-                <h2 class="h6 fw-bold mb-0">Danh sách sản phẩm</h2>
+        <div class="card border-0 shadow-sm">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h2 class="h6 fw-bold mb-0">Danh sách sản phẩm</h2>
 
-                <div class="input-group w-25">
-                    <input type="text" class="form-control form-control-sm" placeholder="Tìm nhanh...">
-                    <button class="btn btn-outline-secondary btn-sm" type="button"><i class="bi bi-search"></i></button>
+                    <div class="input-group w-25">
+                        <input type="text" class="form-control form-control-sm" placeholder="Tìm nhanh...">
+                        <button class="btn btn-outline-secondary btn-sm" type="button"><i
+                                class="bi bi-search"></i></button>
+                    </div>
                 </div>
-            </div>
 
-            <div class="table-responsive">
-                <table class="table align-middle mb-0 table-hover table-bordered">
-                    <thead class="table-light">
-                    <tr>
-                        <th scope="col" class="text-center" width="5%">#</th>
-                        <th scope="col" width="10%">Hình ảnh</th>
-                        <th scope="col" width="25%">Tên sản phẩm</th>
-                        <th scope="col" width="15%">Danh mục</th>
-                        <th scope="col" width="15%">Giá</th>
-                        <th scope="col" width="10%">Số lượng</th>
-                        <th scope="col" width="10%">Trạng thái</th>
-                        <th scope="col" class="text-end" width="10%">Thao tác</th>
-                    </tr>
-                    </thead>
-                    <tbody>
-                    <tr th:each="i : ${#numbers.sequence(1, 3)}">
-                        <td class="text-center">[[${i}]]</td>
-                        <td>
-                            <img src="https://placehold.co/50x50" class="rounded border" alt="img">
-                        </td>
-                        <td class="fw-semibold">iPhone 15 Pro Max [[${i}]]</td>
-                        <td>Điện tử</td>
-                        <td class="text-danger fw-bold">30.000.000 ₫</td>
-                        <td class="text-center">100</td>
-                        <td>
-                            <span class="badge bg-success bg-opacity-10 text-success px-2 py-1">Còn hàng</span>
-                        </td>
-                        <td class="text-end">
-                            <div class="btn-group" role="group">
-                                <a href="#" class="btn btn-sm btn-outline-primary">
-                                    <i class="bi bi-pencil-square"></i>
-                                </a>
-                                <a href="#" class="btn btn-sm btn-outline-danger">
-                                    <i class="bi bi-trash"></i>
-                                </a>
-                            </div>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td class="text-center">4</td>
-                        <td>
-                            <img src="https://placehold.co/50x50" class="rounded border" alt="img">
-                        </td>
-                        <td class="fw-semibold">Laptop Gaming XYZ</td>
-                        <td>Máy tính</td>
-                        <td class="text-danger fw-bold">25.000.000 ₫</td>
-                        <td class="text-center">0</td>
-                        <td>
-                            <span class="badge bg-danger bg-opacity-10 text-danger px-2 py-1">Hết hàng</span>
-                        </td>
-                        <td class="text-end">
-                            <div class="btn-group" role="group">
-                                <a href="#" class="btn btn-sm btn-outline-primary">
-                                    <i class="bi bi-pencil-square"></i>
-                                </a>
-                                <a href="#" class="btn btn-sm btn-outline-danger">
-                                    <i class="bi bi-trash"></i>
-                                </a>
-                            </div>
-                        </td>
-                    </tr>
-                    </tbody>
-                </table>
-            </div>
+                <div class="table-responsive">
+                    <table class="table align-middle mb-0 table-hover table-bordered">
+                        <thead class="table-light">
+                            <tr>
+                                <th scope="col" class="text-center" width="5%">#</th>
+                                <th scope="col" width="10%">Hình ảnh</th>
+                                <th scope="col" width="25%">Tên sản phẩm</th>
+                                <th scope="col" width="15%">Danh mục</th>
+                                <th scope="col" width="15%">Giá</th>
+                                <th scope="col" width="10%">Số lượng</th>
+                                <th scope="col" width="10%">Trạng thái</th>
+                                <th scope="col" class="text-end" width="10%">Thao tác</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="product, stat : ${productPage.content}">
+                                <td class="text-center" th:text="${stat.count}"></td>
+                                <td class="text-center">
+                                    <img th:if="${product.image != null and !product.image.isEmpty()}"
+                                        th:src="${product.image}" class="rounded border" alt="img"
+                                        style="max-height: 50px; max-width: 50px;">
+                                    <img th:unless="${product.image != null and !product.image.isEmpty()}"
+                                        src="https://placehold.co/50x50?text=No+Img" class="rounded border" alt="img">
+                                </td>
+                                <td class="fw-semibold" th:text="${product.name}"></td>
+                                <td th:text="${product.category != null ? product.category.name : 'Chưa có'}"></td>
+                                <td class="text-danger fw-bold"
+                                    th:text="${#numbers.formatDecimal(product.price, 0, 'POINT', 0, 'COMMA')} + ' ₫'">
+                                </td>
+                                <td class="text-center" th:text="${product.quantity}"></td>
+                                <td>
+                                    <span th:if="${product.available}"
+                                        class="badge bg-success bg-opacity-10 text-success px-2 py-1">Còn hàng</span>
+                                    <span th:unless="${product.available}"
+                                        class="badge bg-danger bg-opacity-10 text-danger px-2 py-1">Hết hàng</span>
+                                </td>
+                                <td class="text-end">
+                                    <div class="btn-group" role="group">
+                                        <a th:href="@{|/admin/products/edit/${product.id}|}"
+                                            class="btn btn-sm btn-outline-primary">
+                                            <i class="bi bi-pencil-square"></i>
+                                        </a>
+                                        <a th:href="@{|/admin/products/delete/${product.id}|}"
+                                            class="btn btn-sm btn-outline-danger"
+                                            onclick="return confirm('Bạn có chắc chắn muốn xóa sản phẩm này?');">
+                                            <i class="bi bi-trash"></i>
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr th:if="${productPage.empty}">
+                                <td colspan="8" class="text-center py-4 text-muted">Không có sản phẩm nào!</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
 
-            <nav aria-label="Page navigation" class="mt-3">
-                <ul class="pagination justify-content-center mb-0">
-                    <li class="page-item disabled"><a class="page-link" href="#">Previous</a></li>
-                    <li class="page-item active"><a class="page-link" href="#">1</a></li>
-                    <li class="page-item"><a class="page-link" href="#">2</a></li>
-                    <li class="page-item"><a class="page-link" href="#">Next</a></li>
-                </ul>
-            </nav>
+                <nav aria-label="Page navigation" class="mt-3" th:if="${productPage.totalPages > 1}">
+                    <ul class="pagination justify-content-center mb-0">
+                        <li class="page-item" th:classappend="${productPage.first ? 'disabled' : ''}">
+                            <a class="page-link"
+                                th:href="@{/admin/products(page=${productPage.number - 1}, size=${productPage.size})}">Trước</a>
+                        </li>
+                        <li class="page-item" th:each="i : ${#numbers.sequence(0, productPage.totalPages - 1)}"
+                            th:classappend="${productPage.number == i ? 'active' : ''}">
+                            <a class="page-link" th:href="@{/admin/products(page=${i}, size=${productPage.size})}"
+                                th:text="${i + 1}">1</a>
+                        </li>
+                        <li class="page-item" th:classappend="${productPage.last ? 'disabled' : ''}">
+                            <a class="page-link"
+                                th:href="@{/admin/products(page=${productPage.number + 1}, size=${productPage.size})}">Sau</a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
         </div>
     </div>
-</div>
+
+    <th:block layout:fragment="scripts">
+        <script>
+            function previewImage(input) {
+                if (input.files && input.files[0]) {
+                    var reader = new FileReader();
+
+                    reader.onload = function (e) {
+                        document.getElementById('imgPreview').src = e.target.result;
+                        var previewContainer = document.getElementById('previewContainer');
+                        if (previewContainer) {
+                            previewContainer.style.display = 'block';
+                        }
+                    };
+
+                    reader.readAsDataURL(input.files[0]);
+                }
+            }
+        </script>
+    </th:block>
+
 </body>
+
 </html>
