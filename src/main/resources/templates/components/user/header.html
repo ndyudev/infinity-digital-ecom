@@ -58,9 +58,6 @@
                     <li class="nav-item">
                         <a class="nav-link" th:href="@{/products}">Sản phẩm</a>
                     </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="#">Nổi bật</a>
-                    </li>
                 </ul>
 
                 <!-- Search Bar -->
@@ -91,13 +88,17 @@
                         <div th:if="${session.user != null}" class="dropdown mt-1">
                             <a class="nav-link dropdown-toggle text-dark d-flex align-items-center p-0" href="#"
                                 role="button" data-bs-toggle="dropdown">
-                                <i class="bi bi-person-circle fs-5 me-1"></i>
+                                <img th:if="${session.user.photo != null}" th:src="${session.user.photo}" alt="Avatar"
+                                    class="rounded-circle me-1 object-fit-cover shadow-sm"
+                                    style="width: 24px; height: 24px;">
+                                <i th:if="${session.user.photo == null}" class="bi bi-person-circle fs-5 me-1"></i>
                                 <span th:text="${session.user.fullName}" class="fw-semibold"></span>
                             </a>
                             <ul class="dropdown-menu dropdown-menu-end shadow border-0">
                                 <li><a class="dropdown-item" th:href="@{/orders}"><i
                                             class="bi bi-box-seam me-2"></i>Lịch sử mua hàng</a></li>
-                                <li><a class="dropdown-item" href="#"><i class="bi bi-person me-2"></i>Tài khoản</a>
+                                <li><a class="dropdown-item" th:href="@{/profile}"><i class="bi bi-person me-2"></i>Tài
+                                        khoản</a>
                                 </li>
                                 <li th:if="${session.user.admin}"><a class="dropdown-item" th:href="@{/admin}"><i
                                             class="bi bi-gear me-2"></i>Admin Dashboard</a></li>

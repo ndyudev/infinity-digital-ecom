@@ -14,6 +14,8 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
+import org.springframework.web.multipart.MultipartFile;
+import com.infinity.digital.service.CloudinaryService;
 
 import jakarta.servlet.http.HttpSession;
 import com.infinity.digital.model.Account;
@@ -34,6 +36,9 @@ public class AdminController {
 
     @Autowired
     private AccountRepository accountRepository;
+
+    @Autowired
+    private CloudinaryService cloudinaryService;
 
     @GetMapping("")
     public String dashboard(Model model) {
@@ -77,6 +82,7 @@ public class AdminController {
     @PostMapping("/profile/update")
     public String updateProfile(
             @RequestParam("fullName") String fullName,
+            @RequestParam(value = "photo", required = false) MultipartFile photo,
             HttpSession session,
             RedirectAttributes redirectAttributes) {
         Account user = (Account) session.getAttribute("user");
@@ -87,6 +93,15 @@ public class AdminController {
         Account account = accountRepository.findById(user.getUserName()).orElse(null);
         if (account != null) {
             account.setFullName(fullName);
+            try {
+                if (photo != null && !photo.isEmpty()) {
+                    String photoUrl = cloudinaryService.uploadFile(photo);
+                    account.setPhoto(photoUrl);
+                }
+            } catch (Exception e) {
+                redirectAttributes.addFlashAttribute("errorMsg", "Lỗi tải ảnh lên: " + e.getMessage());
+                return "redirect:/admin/profile";
+            }
             accountRepository.save(account);
             session.setAttribute("user", account); // Update session
             redirectAttributes.addFlashAttribute("successMsg", "Cập nhật thông tin thành công!");
