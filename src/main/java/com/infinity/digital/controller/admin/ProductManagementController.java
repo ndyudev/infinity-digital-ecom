@@ -16,6 +16,8 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
+import org.springframework.validation.BindingResult;
+import jakarta.validation.Valid;
 import java.io.IOException;
 import java.util.List;
 
@@ -62,9 +64,20 @@ public class ProductManagementController {
     }
 
     @PostMapping("/create")
-    public String create(@ModelAttribute("form") Product product,
+    public String create(@Valid @ModelAttribute("form") Product product, BindingResult result,
             @RequestParam(value = "imageFile", required = false) MultipartFile imageFile,
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "10") int size,
+            Model model,
             RedirectAttributes params) {
+
+        if (result.hasErrors()) {
+            model.addAttribute("message", "Vui lòng kiểm tra lại dữ liệu nhập!");
+            model.addAttribute("messageType", "error");
+            Pageable pageable = PageRequest.of(page, size, Sort.by("id").descending());
+            model.addAttribute("productPage", productService.findAll(pageable));
+            return "pages/admin/products";
+        }
 
         try {
             if (imageFile != null && !imageFile.isEmpty()) {
@@ -81,9 +94,20 @@ public class ProductManagementController {
     }
 
     @PostMapping("/update")
-    public String update(@ModelAttribute("form") Product product,
+    public String update(@Valid @ModelAttribute("form") Product product, BindingResult result,
             @RequestParam(value = "imageFile", required = false) MultipartFile imageFile,
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "10") int size,
+            Model model,
             RedirectAttributes params) {
+
+        if (result.hasErrors()) {
+            model.addAttribute("message", "Vui lòng kiểm tra lại dữ liệu nhập!");
+            model.addAttribute("messageType", "error");
+            Pageable pageable = PageRequest.of(page, size, Sort.by("id").descending());
+            model.addAttribute("productPage", productService.findAll(pageable));
+            return "pages/admin/products";
+        }
         try {
             if (imageFile != null && !imageFile.isEmpty()) {
                 // Có thể xử lý xóa ảnh cũ trước khi upload ảnh mới tại đây nếu lưu publicId
