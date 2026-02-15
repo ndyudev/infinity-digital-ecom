@@ -26,6 +26,9 @@ public class Product {
 
     private Integer quantity;
 
+    @Column(name = "isActive")
+    private Boolean isActive; // true = hiển thị, false = ẩn
+
     @ManyToOne
     @JoinColumn(name = "CategoryId")
     private Category category;
@@ -35,7 +38,7 @@ public class Product {
 
     // Constructor cho id tự tăng
     public Product(String name, String images, Double price, LocalDate createDate, Boolean available,
-                   Category category, Integer quantity) {
+            Category category, Integer quantity) {
         super();
         this.name = name;
         this.image = images;

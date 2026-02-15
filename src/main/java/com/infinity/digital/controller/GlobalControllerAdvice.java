@@ -9,8 +9,15 @@ import org.springframework.web.bind.annotation.ModelAttribute;
 
 import java.util.List;
 
+import com.infinity.digital.model.Account;
+import com.infinity.digital.repository.AccountRepository;
+import java.security.Principal;
+
 @ControllerAdvice
 public class GlobalControllerAdvice {
+
+    @Autowired
+    private AccountRepository accountRepository;
 
     @Autowired
     private CategoryService categoryService;
@@ -26,5 +33,14 @@ public class GlobalControllerAdvice {
     @ModelAttribute("cartCount")
     public int getCartCount() {
         return cartService.getCount();
+    }
+
+    @ModelAttribute("currentUser")
+    public Account getCurrentUser(Principal principal) {
+        if (principal != null) {
+            String username = principal.getName();
+            return accountRepository.findById(username).orElse(null);
+        }
+        return null;
     }
 }

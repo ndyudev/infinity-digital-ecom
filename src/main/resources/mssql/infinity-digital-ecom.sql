@@ -3,6 +3,16 @@ CREATE DATABASE infinity_digital_ecom;
 GO
 USE infinity_digital_ecom;
 GO
+-- Thêm cột isActive vào bảng
+ALTER TABLE Products ADD isActive BIT DEFAULT 1;
+
+-- Update nhanh tất cả sản phẩm cũ thành "Đang hiển thị" (1)
+UPDATE Products
+SET isActive = 1
+WHERE id > 0;
+
+
+select * from products
 
 -- Bảng 1: Categories (Loại hàng)
 CREATE TABLE Categories (
