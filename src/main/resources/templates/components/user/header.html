@@ -13,10 +13,10 @@
                 </div>
                 <div class="col-md-6 text-end">
                     <small>
-                        <a th:href="@{/signin}" class="text-decoration-none text-muted me-3">
+                        <a th:href="@{/profile}" class="text-decoration-none text-muted me-3">
                             <i class="bi bi-person me-1"></i>Tài khoản
                         </a>
-                        <a href="#" class="text-decoration-none text-muted">
+                        <a th:href="@{/orders}" class="text-decoration-none text-muted">
                             <i class="bi bi-box-seam me-1"></i>Đơn hàng
                         </a>
                     </small>
@@ -43,34 +43,20 @@
                 <!-- Categories Dropdown -->
                 <ul class="navbar-nav me-auto mb-2 mb-lg-0">
                     <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle fw-semibold" href="#" role="button" data-bs-toggle="dropdown">
+                        <a class="nav-link dropdown-toggle fw-semibold" href="#" role="button"
+                            data-bs-toggle="dropdown">
                             Danh mục
                         </a>
                         <ul class="dropdown-menu rounded-0 border-0 shadow-sm p-0">
-                            <li>
-                                <a class="dropdown-item" th:href="@{/categories/audio}">
-                                    <i class="bi bi-headphones me-2"></i>Âm thanh
-                                </a>
-                            </li>
-                            <li>
-                                <a class="dropdown-item" th:href="@{/categories/work}">
-                                    <i class="bi bi-laptop me-2"></i>Laptop & Phụ kiện
-                                </a>
-                            </li>
-                            <li>
-                                <a class="dropdown-item" th:href="@{/categories/wearable}">
-                                    <i class="bi bi-smartwatch me-2"></i>Thiết bị đeo
-                                </a>
-                            </li>
-                            <li>
-                                <a class="dropdown-item" th:href="@{/categories/accessories}">
-                                    <i class="bi bi-plug me-2"></i>Phụ kiện thông minh
+                            <li th:each="cat : ${globalCategories}">
+                                <a class="dropdown-item" th:href="@{/products(category=${cat.id})}">
+                                    <i class="bi bi-tag me-2"></i><span th:text="${cat.name}"></span>
                                 </a>
                             </li>
                         </ul>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" th:href="@{/images}">Sản phẩm</a>
+                        <a class="nav-link" th:href="@{/products}">Sản phẩm</a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link" href="#">Nổi bật</a>
@@ -78,9 +64,10 @@
                 </ul>
 
                 <!-- Search Bar -->
-                <form class="d-flex me-3" role="search" style="width: 350px;">
+                <form th:action="@{/products}" method="get" class="d-flex me-3" role="search" style="width: 350px;">
                     <div class="input-group">
-                        <input class="form-control search-input" type="search" placeholder="Tìm kiếm sản phẩm" aria-label="Search">
+                        <input name="keyword" th:value="${keyword}" class="form-control search-input" type="search"
+                            placeholder="Tìm kiếm sản phẩm" aria-label="Search">
                         <button class="btn btn-outline-secondary" type="submit" aria-label="Tìm kiếm">
                             <i class="bi bi-search"></i>
                         </button>
@@ -92,13 +79,38 @@
                     <li class="nav-item">
                         <a class="nav-link position-relative btn-cart" th:href="@{/cart}" aria-label="Giỏ hàng">
                             <i class="bi bi-cart3 fs-5"></i>
-                            <span class="cart-badge">3</span>
+                            <span class="cart-badge" th:text="${cartCount} > 0 ? ${cartCount} : 0">0</span>
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" th:href="@{/signin}" aria-label="Đăng nhập">
+                        <!-- User Not Logged In -->
+                        <a th:if="${session.user == null}" class="nav-link" th:href="@{/signin}" aria-label="Đăng nhập">
                             <i class="bi bi-person fs-5"></i>
                         </a>
+                        <!-- User Logged In -->
+                        <div th:if="${session.user != null}" class="dropdown mt-1">
+                            <a class="nav-link dropdown-toggle text-dark d-flex align-items-center p-0" href="#"
+                                role="button" data-bs-toggle="dropdown">
+                                <i class="bi bi-person-circle fs-5 me-1"></i>
+                                <span th:text="${session.user.fullName}" class="fw-semibold"></span>
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-end shadow border-0">
+                                <li><a class="dropdown-item" th:href="@{/orders}"><i
+                                            class="bi bi-box-seam me-2"></i>Lịch sử mua hàng</a></li>
+                                <li><a class="dropdown-item" href="#"><i class="bi bi-person me-2"></i>Tài khoản</a>
+                                </li>
+                                <li th:if="${session.user.admin}"><a class="dropdown-item" th:href="@{/admin}"><i
+                                            class="bi bi-gear me-2"></i>Admin Dashboard</a></li>
+                                <li>
+                                    <hr class="dropdown-divider">
+                                </li>
+                                <li>
+                                    <a class="dropdown-item text-danger" th:href="@{/logout}">
+                                        <i class="bi bi-box-arrow-right me-2"></i>Đăng xuất
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
                     </li>
                 </ul>
             </div>
