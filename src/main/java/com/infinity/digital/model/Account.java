@@ -16,6 +16,7 @@ import java.util.List;
 @AllArgsConstructor
 public class Account {
     @Id
+    @Column(name = "Username")
     private String userName;
     @Column(name = "Fullname", columnDefinition = "nvarchar(50)")
     private String fullName;

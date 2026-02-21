@@ -1,8 +1,6 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org"
-      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
-      layout:decorate="~{layouts/user/layoutUser}"
-      lang="vi">
+<html xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+    layout:decorate="~{layouts/user/layoutUser}" lang="vi">
 
 <head>
     <title>Đăng ký - Infinity Digital</title>
@@ -12,97 +10,99 @@
                 max-width: 550px;
                 margin: 60px auto;
             }
+
             .register-card {
                 border: 1px solid #dee2e6;
                 border-radius: 8px;
-                box-shadow: 0 4px 6px rgba(0,0,0,0.07);
+                box-shadow: 0 4px 6px rgba(0, 0, 0, 0.07);
             }
         </style>
     </th:block>
 </head>
 
 <body>
-<div layout:fragment="content">
-    <div class="container">
-        <div class="register-container">
-            <div class="card register-card">
-                <div class="card-body p-5">
-                    <div class="text-center mb-4">
-                        <h2 class="fw-bold mb-2">Tạo tài khoản</h2>
-                        <p class="text-muted small">Tham gia Infinity Digital ngay hôm nay</p>
+    <div layout:fragment="content">
+        <div class="container">
+            <div class="register-container">
+                <div class="card register-card">
+                    <div class="card-body p-5">
+                        <div class="text-center mb-4">
+                            <h2 class="fw-bold mb-2">Tạo tài khoản</h2>
+                            <p class="text-muted small">Tham gia Infinity Digital ngay hôm nay</p>
+                        </div>
+
+                        <div class="alert alert-danger" th:if="${registerError}" th:text="${registerError}"></div>
+                        <div class="alert alert-success" th:if="${registerMessage}" th:text="${registerMessage}"></div>
+
+                        <form th:action="@{/signup}" method="post">
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label for="firstName" class="form-label">Họ</label>
+                                    <input type="text" class="form-control" id="firstName" name="firstName"
+                                        placeholder="Nguyễn" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="lastName" class="form-label">Tên</label>
+                                    <input type="text" class="form-control" id="lastName" name="lastName"
+                                        placeholder="Văn A" required>
+                                </div>
+                            </div>
+
+                            <div class="mb-3 mt-3">
+                                <label for="email" class="form-label">Email</label>
+                                <input type="email" class="form-control" id="email" name="email"
+                                    placeholder="ban@vidu.com" required>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="phone" class="form-label">Số điện thoại</label>
+                                <input type="tel" class="form-control" id="phone" name="phone"
+                                    placeholder="+84 123 456 789">
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="password" class="form-label">Mật khẩu</label>
+                                <input type="password" class="form-control" id="password" name="password"
+                                    placeholder="Tạo mật khẩu mạnh" required>
+                                <div class="form-text">Nên có ít nhất 8 ký tự</div>
+                            </div>
+
+                            <div class="mb-4">
+                                <label for="confirmPassword" class="form-label">Nhập lại mật khẩu</label>
+                                <input type="password" class="form-control" id="confirmPassword" name="confirmPassword"
+                                    placeholder="Nhập lại mật khẩu" required>
+                            </div>
+
+                            <div class="form-check mb-4">
+                                <input class="form-check-input" type="checkbox" id="terms" required>
+                                <label class="form-check-label small" for="terms">
+                                    Tôi đồng ý với <a href="#" class="text-decoration-none">Điều khoản dịch vụ</a>
+                                    và <a href="#" class="text-decoration-none">Chính sách bảo mật</a>
+                                </label>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary btn-lg w-100 mb-3">
+                                <i class="bi bi-person-plus me-2"></i>Đăng ký
+                            </button>
+
+                            <div class="text-center">
+                                <small class="text-muted">
+                                    Đã có tài khoản?
+                                    <a th:href="@{/signin}" class="text-decoration-none fw-semibold">Đăng nhập</a>
+                                </small>
+                            </div>
+                        </form>
                     </div>
-
-                    <div class="alert alert-success" th:if="${registerMessage}" th:text="${registerMessage}"></div>
-
-                    <form th:action="@{/signup}" method="post">
-                        <div class="row g-3">
-                            <div class="col-md-6">
-                                <label for="firstName" class="form-label">Họ</label>
-                                <input type="text" class="form-control" id="firstName" name="firstName"
-                                       placeholder="Nguyễn" required>
-                            </div>
-                            <div class="col-md-6">
-                                <label for="lastName" class="form-label">Tên</label>
-                                <input type="text" class="form-control" id="lastName" name="lastName"
-                                       placeholder="Văn A" required>
-                            </div>
-                        </div>
-
-                        <div class="mb-3 mt-3">
-                            <label for="email" class="form-label">Email</label>
-                            <input type="email" class="form-control" id="email" name="email"
-                                   placeholder="ban@vidu.com" required>
-                        </div>
-
-                        <div class="mb-3">
-                            <label for="phone" class="form-label">Số điện thoại</label>
-                            <input type="tel" class="form-control" id="phone" name="phone"
-                                   placeholder="+84 123 456 789">
-                        </div>
-
-                        <div class="mb-3">
-                            <label for="password" class="form-label">Mật khẩu</label>
-                            <input type="password" class="form-control" id="password" name="password"
-                                   placeholder="Tạo mật khẩu mạnh" required>
-                            <div class="form-text">Nên có ít nhất 8 ký tự</div>
-                        </div>
-
-                        <div class="mb-4">
-                            <label for="confirmPassword" class="form-label">Nhập lại mật khẩu</label>
-                            <input type="password" class="form-control" id="confirmPassword" name="confirmPassword"
-                                   placeholder="Nhập lại mật khẩu" required>
-                        </div>
-
-                        <div class="form-check mb-4">
-                            <input class="form-check-input" type="checkbox" id="terms" required>
-                            <label class="form-check-label small" for="terms">
-                                Tôi đồng ý với <a href="#" class="text-decoration-none">Điều khoản dịch vụ</a>
-                                và <a href="#" class="text-decoration-none">Chính sách bảo mật</a>
-                            </label>
-                        </div>
-
-                        <button type="submit" class="btn btn-primary btn-lg w-100 mb-3">
-                            <i class="bi bi-person-plus me-2"></i>Đăng ký
-                        </button>
-
-                        <div class="text-center">
-                            <small class="text-muted">
-                                Đã có tài khoản?
-                                <a th:href="@{/signin}" class="text-decoration-none fw-semibold">Đăng nhập</a>
-                            </small>
-                        </div>
-                    </form>
                 </div>
-            </div>
 
-            <div class="text-center mt-4">
-                <a th:href="@{/}" class="text-decoration-none text-muted">
-                    <i class="bi bi-arrow-left me-2"></i>Về trang chủ
-                </a>
+                <div class="text-center mt-4">
+                    <a th:href="@{/}" class="text-decoration-none text-muted">
+                        <i class="bi bi-arrow-left me-2"></i>Về trang chủ
+                    </a>
+                </div>
             </div>
         </div>
     </div>
-</div>
 </body>
 
 </html>

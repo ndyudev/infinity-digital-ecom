@@ -1,8 +1,6 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org"
-      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
-      layout:decorate="~{layouts/user/layoutUser}"
-      lang="vi">
+<html xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+    layout:decorate="~{layouts/user/layoutUser}" lang="vi">
 
 <head>
     <title>Giỏ Hàng - Infinity Digital</title>
@@ -17,82 +15,97 @@
             </div>
         </section>
 
+        <div class="container mt-3">
+            <div th:if="${error}" class="alert alert-danger" th:text="${error}"></div>
+            <div th:if="${success}" class="alert alert-success" th:text="${success}"></div>
+        </div>
+
         <div class="container py-5">
             <div class="row g-5">
                 <!-- Cart Items -->
                 <div class="col-lg-8">
-                    <div class="card border-0 shadow-sm mb-4" th:each="i : ${#numbers.sequence(1, 3)}">
+                    <!-- Vòng lặp các sản phẩm trong giỏ hàng -->
+                    <div class="card border-0 shadow-sm mb-4" th:each="item : ${cartItems}">
                         <div class="card-body">
                             <div class="row align-items-center">
                                 <div class="col-md-2">
-                                    <img th:src="@{/infinity-digital-icon-no-bg.svg}" class="img-fluid" alt="Sản phẩm">
+                                    <img th:src="${item.image != null and !item.image.isEmpty() ? item.image : '/infinity-digital-icon-no-bg.svg'}"
+                                        class="img-fluid" alt="Sản phẩm">
                                 </div>
                                 <div class="col-md-4">
-                                    <h6 class="fw-bold mb-1">Thiết Bị Số [[${i}]]</h6>
-                                    <p class="text-muted small mb-2">Công Nghệ Cao Cấp</p>
+                                    <h6 class="fw-bold mb-1" th:text="${item.name}">Tên sản phẩm</h6>
                                     <span class="badge bg-success small">Còn Hàng</span>
                                 </div>
-                                <div class="col-md-2">
+                                <div class="col-md-3">
                                     <label class="form-label small text-muted">Số Lượng</label>
-                                    <div class="input-group input-group-sm">
-                                        <button class="btn btn-outline-secondary" type="button">
-                                            <i class="bi bi-dash"></i>
+                                    <form th:action="@{/cart/update/{id}(id=${item.productId})}" method="post"
+                                        class="input-group input-group-sm">
+                                        <input name="quantity" type="number" class="form-control text-center"
+                                            th:value="${item.quantity}" min="1">
+                                        <button class="btn btn-outline-secondary" type="submit">
+                                            <i class="bi bi-arrow-repeat"></i> Cập nhật
                                         </button>
-                                        <input type="number" class="form-control text-center" value="1" min="1">
-                                        <button class="btn btn-outline-secondary" type="button">
-                                            <i class="bi bi-plus"></i>
-                                        </button>
-                                    </div>
+                                    </form>
                                 </div>
                                 <div class="col-md-2 text-end">
-                                    <p class="fw-bold text-primary mb-0">[[${i * 2300000}]]₫</p>
+                                    <p class="fw-bold text-primary mb-0"
+                                        th:text="${#numbers.formatDecimal(item.amount, 0, 'COMMA', 0, 'POINT')} + '₫'">
+                                        0₫</p>
                                 </div>
-                                <div class="col-md-2 text-end">
-                                    <button class="btn btn-sm btn-outline-danger">
+                                <div class="col-md-1 text-end">
+                                    <a th:href="@{/cart/remove/{id}(id=${item.productId})}"
+                                        class="btn btn-sm btn-outline-danger">
                                         <i class="bi bi-trash"></i>
-                                    </button>
+                                    </a>
                                 </div>
                             </div>
                         </div>
                     </div>
 
-                    <div class="d-flex gap-3">
-                        <a th:href="@{/images}" class="btn btn-outline-secondary">
+                    <div th:if="${cartItems.isEmpty()}" class="alert alert-warning text-center">
+                        Giỏ hàng của bạn đang trống! <a th:href="@{/products}">Tiếp tục mua sắm</a>
+                    </div>
+
+                    <div class="d-flex gap-3" th:unless="${cartItems.isEmpty()}">
+                        <a th:href="@{/products}" class="btn btn-outline-secondary">
                             <i class="bi bi-arrow-left me-2"></i>Tiếp Tục Mua Sắm
                         </a>
-                        <button class="btn btn-outline-danger">
+                        <a th:href="@{/cart/clear}" class="btn btn-outline-danger">
                             <i class="bi bi-trash me-2"></i>Xóa Giỏ Hàng
-                        </button>
+                        </a>
                     </div>
                 </div>
 
                 <!-- Order Summary -->
-                <div class="col-lg-4">
+                <div class="col-lg-4" th:unless="${cartItems.isEmpty()}">
                     <div class="position-sticky" style="top: 20px;">
                         <div class="card border-0 shadow-sm mb-4">
                             <div class="card-body">
                                 <h5 class="fw-bold mb-4">Tóm Tắt Đơn Hàng</h5>
 
                                 <div class="d-flex justify-content-between mb-3">
-                                    <span class="text-muted">Tạm tính (3 sản phẩm)</span>
-                                    <span class="fw-semibold">6.900.000₫</span>
+                                    <span class="text-muted">Tạm tính (<span th:text="${cartCount}">0</span> sản
+                                        phẩm)</span>
+                                    <span class="fw-semibold"
+                                        th:text="${#numbers.formatDecimal(totalAmount, 0, 'COMMA', 0, 'POINT')} + '₫'">0₫</span>
                                 </div>
 
                                 <div class="d-flex justify-content-between mb-3">
                                     <span class="text-muted">Vận chuyển</span>
-                                    <span class="fw-semibold">350.000₫</span>
+                                    <span class="fw-semibold">0₫</span>
                                 </div>
 
                                 <div class="d-flex justify-content-between mb-3">
-                                    <span class="text-muted">Thuế VAT</span>
-                                    <span class="fw-semibold">725.000₫</span>
+                                    <span class="text-muted">Mã giảm giá</span>
+                                    <span class="fw-semibold">0₫</span>
                                 </div>
 
                                 <hr>
 
                                 <div class="d-flex justify-content-between mb-4">
                                     <span class="fw-bold">Tổng cộng</span>
-                                    <span class="fw-bold text-primary fs-5">7.975.000₫</span>
+                                    <span class="fw-bold text-primary fs-5"
+                                        th:text="${#numbers.formatDecimal(totalAmount, 0, 'COMMA', 0, 'POINT')} + '₫'">0₫</span>
                                 </div>
 
                                 <div class="mb-3">
@@ -103,9 +116,16 @@
                                     </div>
                                 </div>
 
-                                <button class="btn btn-primary w-100 btn-lg mb-3">
-                                    <i class="bi bi-lock me-2"></i>Thanh Toán
-                                </button>
+                                <form th:action="@{/checkout}" method="post">
+                                    <div class="mb-3 text-start">
+                                        <label class="form-label small fw-bold">Địa chỉ nhận hàng</label>
+                                        <textarea name="address" class="form-control" rows="2"
+                                            placeholder="Nhập địa chỉ nhận hàng tại Việt Nam..." required></textarea>
+                                    </div>
+                                    <button type="submit" class="btn btn-primary w-100 btn-lg mb-3">
+                                        <i class="bi bi-lock me-2"></i>Thanh Toán
+                                    </button>
+                                </form>
 
                                 <div class="text-center">
                                     <small class="text-muted">
@@ -148,4 +168,5 @@
         </div>
     </div>
 </body>
+
 </html>

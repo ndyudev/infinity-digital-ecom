@@ -19,15 +19,17 @@ public class Order {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+    @Column(name = "CreateDate")
     private LocalDate createAt = LocalDate.now();
     private String address;
 
     @ManyToOne()
-    @JoinColumn(name = "account")
+    @JoinColumn(name = "Username")
     private Account account;
 
     @OneToMany(mappedBy = "order", cascade = CascadeType.ALL)
     private List<OrderDetail> orderDetails;
+
     // Constructor cho id tự tăng
     public Order(Account account, LocalDate createAt, String address, List<OrderDetail> orderDetails) {
         super();

@@ -1,14 +1,50 @@
 package com.infinity.digital.controller;
 
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
+
+import com.infinity.digital.model.Account;
+import com.infinity.digital.model.CartItem;
+import com.infinity.digital.model.Order;
+import com.infinity.digital.model.OrderDetail;
+import com.infinity.digital.model.Product;
+import com.infinity.digital.repository.AccountRepository;
+import com.infinity.digital.repository.ProductRepository;
+import com.infinity.digital.service.CartService;
+import com.infinity.digital.service.ProductService;
+import com.infinity.digital.service.OrderService;
+import jakarta.servlet.http.HttpSession;
+
+import java.time.LocalDate;
+import java.util.ArrayList;
 
 @Controller
 public class HomeController {
+
+    @Autowired
+    private ProductService productService;
+
+    @Autowired
+    private ProductRepository productRepository;
+
+    @Autowired
+    private AccountRepository accountRepository;
+
+    @Autowired
+    private CartService cartService;
+
+    @Autowired
+    private OrderService orderService;
 
     // --- USER ROUTES (English / canonical) ---
     @GetMapping("/")
@@ -19,26 +55,61 @@ public class HomeController {
 
     @GetMapping("/cart")
     public String cart(Model model) {
-        model.addAttribute("pageTitle", "Cart");
+        model.addAttribute("pageTitle", "Giỏ hàng của bạn");
+        model.addAttribute("cartItems", cartService.getCartItems());
+        model.addAttribute("totalAmount", cartService.getAmount());
         return "pages/user/cart";
     }
 
     @GetMapping("/products")
-    public String productList(Model model) {
-        model.addAttribute("pageTitle", "Products");
+    public String productList(Model model,
+            @RequestParam(required = false) String keyword,
+            @RequestParam(required = false) String category,
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "9") int size) {
+        Pageable pageable = PageRequest.of(page, size, Sort.by("id").descending());
+        Page<Product> productPage;
+
+        if (keyword != null && !keyword.isEmpty() && category != null && !category.isEmpty()) {
+            productPage = productRepository.findByNameContainingIgnoreCaseAndCategoryId(keyword, category, pageable);
+            model.addAttribute("keyword", keyword);
+        } else if (keyword != null && !keyword.isEmpty()) {
+            productPage = productRepository.findByNameContainingIgnoreCase(keyword, pageable);
+            model.addAttribute("keyword", keyword);
+        } else if (category != null && !category.isEmpty()) {
+            productPage = productRepository.findByCategoryId(category, pageable);
+        } else {
+            productPage = productService.findAll(pageable);
+        }
+
+        model.addAttribute("productPage", productPage);
+        model.addAttribute("pageTitle", "Sản phẩm");
         return "pages/user/products";
     }
 
     @GetMapping("/signin")
-    public String signin() {
+    public String signin(Model model) {
         return "pages/user/login";
     }
 
     @PostMapping("/signin")
-    public String doSignin(@RequestParam(required = false) String email, Model model) {
-        // Demo (chưa cần DB/auth). Chỉ để form submit không lỗi.
-        model.addAttribute("loginMessage", "Sign in (demo) successful for: " + (email != null ? email : ""));
+    public String doSignin(@RequestParam("email") String email,
+            @RequestParam("password") String password,
+            HttpSession session,
+            Model model) {
+        Account account = accountRepository.findById(email).orElse(null);
+        if (account != null && account.getPassword().equals(password)) {
+            session.setAttribute("user", account);
+            return "redirect:/";
+        }
+        model.addAttribute("loginError", "Sai tài khoản hoặc mật khẩu!");
         return "pages/user/login";
+    }
+
+    @GetMapping("/logout")
+    public String logout(HttpSession session) {
+        session.removeAttribute("user");
+        return "redirect:/signin";
     }
 
     @GetMapping("/signup")
@@ -48,16 +119,33 @@ public class HomeController {
 
     @PostMapping("/signup")
     public String doSignup(
-            @RequestParam(required = false) String email,
-            @RequestParam(required = false, name = "firstName") String firstName,
-            @RequestParam(required = false, name = "lastName") String lastName,
-            Model model
-    ) {
-        // Demo (chưa cần DB). Chỉ để form submit không lỗi.
-        String fullName = ((firstName != null ? firstName : "") + " " + (lastName != null ? lastName : "")).trim();
-        model.addAttribute("registerMessage", "Sign up (demo) successful" + (fullName.isEmpty() ? "" : ": " + fullName)
-                + (email != null && !email.isBlank() ? " (" + email + ")" : ""));
-        return "pages/user/register";
+            @RequestParam("email") String email,
+            @RequestParam("firstName") String firstName,
+            @RequestParam("lastName") String lastName,
+            @RequestParam("password") String password,
+            Model model) {
+
+        if (accountRepository.existsById(email)) {
+            model.addAttribute("registerError", "Email này đã được sử dụng!");
+            return "pages/user/register";
+        }
+
+        try {
+            Account account = new Account();
+            account.setUserName(email);
+            account.setEmail(email);
+            account.setFullName(firstName + " " + lastName);
+            account.setPassword(password); // Không mã hóa
+            account.setActivated(true);
+            account.setAdmin(false);
+
+            accountRepository.save(account);
+            model.addAttribute("registerMessage", "Đăng ký thành công! Vui lòng đăng nhập.");
+            return "pages/user/login";
+        } catch (Exception e) {
+            model.addAttribute("registerError", "Đã xảy ra lỗi: " + e.getMessage());
+            return "pages/user/register";
+        }
     }
 
     @GetMapping("/categories/{name}")
@@ -67,12 +155,142 @@ public class HomeController {
         return "pages/user/index";
     }
 
-    @GetMapping("/products/{slug}")
-    public String productDetail(@PathVariable String slug, Model model) {
-        // Demo data (chưa cần DB)
-        model.addAttribute("pageTitle", "Product detail");
-        model.addAttribute("productSlug", slug);
-        model.addAttribute("productName", slug.replace('-', ' ').toUpperCase());
+    @PostMapping("/checkout")
+    public String checkout(
+            @RequestParam("address") String address,
+            HttpSession session,
+            RedirectAttributes redirectAttributes) {
+        Account user = (Account) session.getAttribute("user");
+        if (user == null) {
+            return "redirect:/signin";
+        }
+
+        if (cartService.getCount() == 0) {
+            redirectAttributes.addFlashAttribute("error", "Giỏ hàng của bạn đang trống.");
+            return "redirect:/cart";
+        }
+
+        try {
+            Order order = new Order();
+            order.setAccount(user);
+            order.setCreateAt(LocalDate.now());
+            order.setAddress(address);
+
+            // Create Order Details
+            java.util.List<OrderDetail> details = new ArrayList<>();
+            for (CartItem item : cartService.getCartItems()) {
+                OrderDetail detail = new OrderDetail();
+                detail.setOrder(order);
+                Product product = productService.findById(item.getProductId());
+
+                // Trừ số lượng kho
+                if (product.getQuantity() != null) {
+                    product.setQuantity(product.getQuantity() - item.getQuantity());
+                    if (product.getQuantity() <= 0) {
+                        product.setQuantity(0);
+                        product.setAvailable(false);
+                    }
+                    productService.save(product);
+                }
+
+                detail.setProduct(product);
+                detail.setPrice(item.getPrice());
+                detail.setQuantity(item.getQuantity());
+                details.add(detail);
+            }
+            order.setOrderDetails(details);
+
+            orderService.save(order);
+            cartService.clear();
+
+            redirectAttributes.addFlashAttribute("success", "Đặt hàng thành công! Mã đơn: #" + order.getId());
+            return "redirect:/orders";
+        } catch (Exception e) {
+            e.printStackTrace();
+            redirectAttributes.addFlashAttribute("error", "Có lỗi xảy ra: " + e.getMessage());
+            return "redirect:/cart";
+        }
+    }
+
+    @GetMapping("/orders")
+    public String orderHistory(HttpSession session, Model model) {
+        Account user = (Account) session.getAttribute("user");
+        if (user == null) {
+            return "redirect:/signin";
+        }
+
+        java.util.List<Order> orders = orderService.findByUsername(user.getUserName());
+        model.addAttribute("orders", orders);
+        model.addAttribute("pageTitle", "Lịch sử đơn hàng");
+        return "pages/user/orders";
+    }
+
+    @GetMapping("/products/{id}")
+    public String productDetail(@PathVariable Long id, Model model) {
+        Product product = productService.findById(id);
+        if (product == null) {
+            return "redirect:/products";
+        }
+        model.addAttribute("product", product);
+        model.addAttribute("pageTitle", product.getName());
         return "pages/user/product-detail";
+    }
+
+    @GetMapping("/profile")
+    public String profile(HttpSession session, Model model) {
+        Account user = (Account) session.getAttribute("user");
+        if (user == null) {
+            return "redirect:/signin";
+        }
+        // Lấy thông tin mới nhất từ DB
+        Account account = accountRepository.findById(user.getUserName()).orElse(null);
+        model.addAttribute("account", account);
+        model.addAttribute("pageTitle", "Thông tin tài khoản");
+        return "pages/user/profile";
+    }
+
+    @PostMapping("/profile/update")
+    public String updateProfile(
+            @RequestParam("fullName") String fullName,
+            HttpSession session,
+            RedirectAttributes redirectAttributes) {
+        Account user = (Account) session.getAttribute("user");
+        if (user == null) {
+            return "redirect:/signin";
+        }
+
+        Account account = accountRepository.findById(user.getUserName()).orElse(null);
+        if (account != null) {
+            account.setFullName(fullName);
+            accountRepository.save(account);
+            session.setAttribute("user", account); // Update session
+            redirectAttributes.addFlashAttribute("successMsg", "Cập nhật thông tin thành công!");
+        }
+        return "redirect:/profile";
+    }
+
+    @PostMapping("/profile/password")
+    public String changePassword(
+            @RequestParam("oldPassword") String oldPassword,
+            @RequestParam("newPassword") String newPassword,
+            HttpSession session,
+            RedirectAttributes redirectAttributes) {
+        Account user = (Account) session.getAttribute("user");
+        if (user == null) {
+            return "redirect:/signin";
+        }
+
+        Account account = accountRepository.findById(user.getUserName()).orElse(null);
+        if (account != null) {
+            if (!account.getPassword().equals(oldPassword)) {
+                redirectAttributes.addFlashAttribute("errorMsg", "Mật khẩu cũ không chính xác!");
+                return "redirect:/profile";
+            }
+            account.setPassword(newPassword);
+            accountRepository.save(account);
+            session.setAttribute("user", account); // Update session
+            redirectAttributes.addFlashAttribute("successMsg", "Đổi mật khẩu thành công!");
+        }
+        return "redirect:/profile";
     }
 }
