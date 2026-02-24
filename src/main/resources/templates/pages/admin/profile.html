@@ -22,7 +22,17 @@
                         <h6 class="m-0 font-weight-bold text-primary">Thông tin cá nhân</h6>
                     </div>
                     <div class="card-body">
-                        <form th:action="@{/admin/profile/update}" method="post">
+                        <div class="text-center mb-4">
+                            <div th:if="${account.photo == null}"
+                                class="rounded-circle bg-primary text-white d-inline-flex align-items-center justify-content-center mb-2"
+                                style="width: 80px; height: 80px; font-size: 2rem;">
+                                <i class="bi bi-person"></i>
+                            </div>
+                            <img th:if="${account.photo != null}" th:src="${account.photo}" alt="Avatar"
+                                class="rounded-circle mb-2 object-fit-cover shadow-sm"
+                                style="width: 80px; height: 80px;">
+                        </div>
+                        <form th:action="@{/admin/profile/update}" method="post" enctype="multipart/form-data">
                             <div class="mb-3">
                                 <label class="form-label">Email quản trị</label>
                                 <input type="email" class="form-control bg-light" th:value="${account.email}" disabled>
@@ -31,6 +41,10 @@
                                 <label class="form-label">Họ và Tên</label>
                                 <input type="text" name="fullName" class="form-control" th:value="${account.fullName}"
                                     required>
+                            </div>
+                            <div class="mb-4">
+                                <label class="form-label">Ảnh đại diện</label>
+                                <input type="file" name="photo" class="form-control" accept="image/*">
                             </div>
                             <button type="submit" class="btn btn-primary">Lưu thay đổi</button>
                         </form>

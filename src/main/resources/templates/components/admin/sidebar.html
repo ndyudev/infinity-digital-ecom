@@ -1,56 +1,73 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
+
 <body>
-<!--
+    <!--
   Admin Sidebar component
   Usage:
     <aside th:replace="components/admin/sidebar :: sidebar(activePage=${activePage})"></aside>
 -->
-<th:block th:fragment="sidebar(activePage)">
-    <aside class="admin-sidebar d-flex flex-column p-3">
-        <a th:href="@{/admin}" class="text-decoration-none d-flex align-items-center gap-2 mb-3">
-            <img th:src="@{/infinity-digital-icon-no-bg.svg}" alt="Infinity Digital" height="32">
-            <span class="admin-brand text-dark">Infinity Admin</span>
-        </a>
+    <th:block th:fragment="sidebar(activePage)">
+        <aside class="admin-sidebar d-flex flex-column p-3">
+            <a th:href="@{/admin}" class="text-decoration-none d-flex align-items-center gap-2 mb-3">
+                <img th:src="@{/infinity-digital-icon-no-bg.svg}" alt="Infinity Digital" height="32">
+                <span class="admin-brand text-dark">Infinity Admin</span>
+            </a>
 
-        <div class="text-muted small mb-2">Quản trị</div>
+            <div class="text-muted small mb-2">Quản trị</div>
 
-        <nav class="admin-nav nav nav-pills flex-column gap-1">
-            <a class="nav-link" th:href="@{/admin}" th:classappend="${activePage == 'dashboard' ? ' active' : ''}">
-                <i class="bi bi-speedometer2"></i>
-                Tổng quan
-            </a>
-            <a class="nav-link" th:href="@{/admin/products}" th:classappend="${activePage == 'products' ? ' active' : ''}">
-                <i class="bi bi-box-seam"></i>
-                Sản phẩm
-            </a>
-            <a class="nav-link" th:href="@{/admin/users}" th:classappend="${activePage == 'users' ? ' active' : ''}">
-                <i class="bi bi-people"></i>
-                Người dùng
-            </a>
-            <a class="nav-link" th:href="@{/admin/orders}" th:classappend="${activePage == 'orders' ? ' active' : ''}">
-                <i class="bi bi-receipt"></i>
-                Đơn hàng
-            </a>
-            <a class="nav-link" th:href="@{/admin/categories}" th:classappend="${activePage == 'categories' ? ' active' : ''}">
-                <i class="bi bi-receipt"></i>
-                Danh mục
-            </a>
-        </nav>
+            <nav class="admin-nav nav nav-pills flex-column gap-1">
+                <a class="nav-link" th:href="@{/admin}" th:classappend="${activePage == 'dashboard' ? ' active' : ''}">
+                    <i class="bi bi-speedometer2"></i>
+                    Tổng quan
+                </a>
+                <a class="nav-link" th:href="@{/admin/products}"
+                    th:classappend="${activePage == 'products' ? ' active' : ''}">
+                    <i class="bi bi-box-seam"></i>
+                    Sản phẩm
+                </a>
+                <a class="nav-link" th:href="@{/admin/users}"
+                    th:classappend="${activePage == 'users' ? ' active' : ''}">
+                    <i class="bi bi-people"></i>
+                    Người dùng
+                </a>
+                <a class="nav-link" th:href="@{/admin/orders}"
+                    th:classappend="${activePage == 'orders' ? ' active' : ''}">
+                    <i class="bi bi-receipt"></i>
+                    Đơn hàng
+                </a>
+                <a class="nav-link" th:href="@{/admin/categories}"
+                    th:classappend="${activePage == 'categories' ? ' active' : ''}">
+                    <i class="bi bi-tags"></i>
+                    Danh mục
+                </a>
+                <a class="nav-link" th:href="@{/admin/profile}"
+                    th:classappend="${activePage == 'profile' ? ' active' : ''}">
+                    <i class="bi bi-person"></i>
+                    Hồ sơ của tôi
+                </a>
+            </nav>
 
-        <hr class="my-3">
+            <hr class="my-3">
 
-        <div class="d-flex align-items-center gap-2">
-            <div class="rounded-circle bg-primary text-white d-inline-flex align-items-center justify-content-center" style="width: 34px; height: 34px;">QT</div>
-            <div class="flex-grow-1">
-                <div class="fw-semibold small">Quản trị viên</div>
-                <div class="text-muted" style="font-size: .8rem;">admin@infinitydigital.com</div>
+            <div class="d-flex align-items-center gap-2" th:if="${session.user != null}">
+                <img th:if="${session.user.photo != null}" th:src="${session.user.photo}" alt="Avatar"
+                    class="rounded-circle object-fit-cover shadow-sm" style="width: 34px; height: 34px;">
+                <div th:if="${session.user.photo == null}"
+                    class="rounded-circle bg-primary text-white d-inline-flex align-items-center justify-content-center"
+                    style="width: 34px; height: 34px;"><i class="bi bi-person"></i></div>
+                <div class="flex-grow-1">
+                    <div class="fw-semibold small text-truncate" style="max-width: 130px;"
+                        th:text="${session.user.fullName}">Quản trị viên</div>
+                    <div class="text-muted text-truncate" style="font-size: .8rem; max-width: 130px;"
+                        th:text="${session.user.email}">admin@infinitydigital.com</div>
+                </div>
+                <a class="btn btn-sm btn-outline-secondary flex-shrink-0" th:href="@{/}" title="Về trang người dùng">
+                    <i class="bi bi-box-arrow-right"></i>
+                </a>
             </div>
-            <a class="btn btn-sm btn-outline-secondary" th:href="@{/}" title="Về trang người dùng">
-                <i class="bi bi-box-arrow-right"></i>
-            </a>
-        </div>
-    </aside>
-</th:block>
+        </aside>
+    </th:block>
 </body>
+
 </html>
