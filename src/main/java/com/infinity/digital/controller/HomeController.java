@@ -12,6 +12,8 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
+import org.springframework.web.multipart.MultipartFile;
+import com.infinity.digital.service.CloudinaryService;
 
 import com.infinity.digital.model.Account;
 import com.infinity.digital.model.CartItem;
@@ -46,6 +48,9 @@ public class HomeController {
     @Autowired
     private OrderService orderService;
 
+    @Autowired
+    private CloudinaryService cloudinaryService;
+
     // --- USER ROUTES (English / canonical) ---
     @GetMapping("/")
     public String home(Model model) {
@@ -65,25 +70,41 @@ public class HomeController {
     public String productList(Model model,
             @RequestParam(required = false) String keyword,
             @RequestParam(required = false) String category,
+            @RequestParam(required = false) Double minPrice,
+            @RequestParam(required = false) Double maxPrice,
+            @RequestParam(required = false) String sortMethod,
             @RequestParam(defaultValue = "0") int page,
             @RequestParam(defaultValue = "9") int size) {
-        Pageable pageable = PageRequest.of(page, size, Sort.by("id").descending());
-        Page<Product> productPage;
 
-        if (keyword != null && !keyword.isEmpty() && category != null && !category.isEmpty()) {
-            productPage = productRepository.findByNameContainingIgnoreCaseAndCategoryId(keyword, category, pageable);
+        Sort sort = Sort.by("id").descending(); // newest by default
+        if ("priceAsc".equals(sortMethod)) {
+            sort = Sort.by("price").ascending();
+        } else if ("priceDesc".equals(sortMethod)) {
+            sort = Sort.by("price").descending();
+        } else if ("newest".equals(sortMethod)) {
+            sort = Sort.by("id").descending();
+        }
+
+        Pageable pageable = PageRequest.of(page, size, sort);
+        Page<Product> productPage = productRepository.findProductsWithFilters(keyword, category, minPrice, maxPrice,
+                pageable);
+
+        if (keyword != null && !keyword.isEmpty()) {
             model.addAttribute("keyword", keyword);
-        } else if (keyword != null && !keyword.isEmpty()) {
-            productPage = productRepository.findByNameContainingIgnoreCase(keyword, pageable);
-            model.addAttribute("keyword", keyword);
-        } else if (category != null && !category.isEmpty()) {
-            productPage = productRepository.findByCategoryId(category, pageable);
-        } else {
-            productPage = productService.findAll(pageable);
+        }
+        if (category != null && !category.isEmpty()) {
+            model.addAttribute("category", category);
+        }
+        if (minPrice != null) {
+            model.addAttribute("minPrice", minPrice);
+        }
+        if (maxPrice != null) {
+            model.addAttribute("maxPrice", maxPrice);
         }
 
         model.addAttribute("productPage", productPage);
         model.addAttribute("pageTitle", "Sản phẩm");
+        model.addAttribute("sortMethod", sortMethod);
         return "pages/user/products";
     }
 
@@ -135,7 +156,7 @@ public class HomeController {
             account.setUserName(email);
             account.setEmail(email);
             account.setFullName(firstName + " " + lastName);
-            account.setPassword(password); // Không mã hóa
+            account.setPassword(password);
             account.setActivated(true);
             account.setAdmin(false);
 
@@ -252,6 +273,7 @@ public class HomeController {
     @PostMapping("/profile/update")
     public String updateProfile(
             @RequestParam("fullName") String fullName,
+            @RequestParam(value = "photo", required = false) MultipartFile photo,
             HttpSession session,
             RedirectAttributes redirectAttributes) {
         Account user = (Account) session.getAttribute("user");
@@ -262,6 +284,15 @@ public class HomeController {
         Account account = accountRepository.findById(user.getUserName()).orElse(null);
         if (account != null) {
             account.setFullName(fullName);
+            try {
+                if (photo != null && !photo.isEmpty()) {
+                    String photoUrl = cloudinaryService.uploadFile(photo);
+                    account.setPhoto(photoUrl);
+                }
+            } catch (Exception e) {
+                redirectAttributes.addFlashAttribute("errorMsg", "Lỗi tải ảnh lên: " + e.getMessage());
+                return "redirect:/profile";
+            }
             accountRepository.save(account);
             session.setAttribute("user", account); // Update session
             redirectAttributes.addFlashAttribute("successMsg", "Cập nhật thông tin thành công!");
