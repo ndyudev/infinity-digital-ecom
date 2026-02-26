@@ -51,7 +51,6 @@ public class HomeController {
     @Autowired
     private CloudinaryService cloudinaryService;
 
-    // --- USER ROUTES (English / canonical) ---
     @GetMapping("/")
     public String home(Model model) {
         model.addAttribute("pageTitle", "Quantum Marketplace");
@@ -249,7 +248,7 @@ public class HomeController {
     @GetMapping("/products/{id}")
     public String productDetail(@PathVariable Long id, Model model) {
         Product product = productService.findById(id);
-        if (product == null) {
+        if (product == null || (product.getIsActive() != null && !product.getIsActive())) {
             return "redirect:/products";
         }
         model.addAttribute("product", product);
